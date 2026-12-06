@@ -60,13 +60,13 @@ export default function SubjectSwitcher({ activeSubjectId, onSelectSubject }) {
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="inline-flex h-8 items-center gap-2 rounded-[8px] border border-[var(--border)] bg-[var(--card)] px-2.5 text-[13px] font-medium text-[var(--foreground)] transition-colors duration-150 hover:bg-[var(--muted)] cursor-pointer"
+        className="inline-flex h-8 items-center gap-1.5 sm:gap-2 rounded-[8px] border border-[var(--border)] bg-[var(--card)] px-2 sm:px-2.5 text-[12px] sm:text-[13px] font-medium text-[var(--foreground)] transition-colors duration-150 hover:bg-[var(--muted)] cursor-pointer"
         aria-expanded={open}
         aria-label="Switch subject or skill"
       >
-        <BookMarked size={15} strokeWidth={1.5} className="text-[var(--accent)]" />
-        <span className="max-w-[140px] truncate">{active.name}</span>
-        <ChevronDown size={14} strokeWidth={1.5} className="text-[var(--subtle-foreground)]" />
+        <BookMarked size={15} strokeWidth={1.5} className="shrink-0 text-[var(--accent)]" />
+        <span className="max-w-[88px] sm:max-w-[140px] truncate">{active.name}</span>
+        <ChevronDown size={14} strokeWidth={1.5} className="shrink-0 text-[var(--subtle-foreground)]" />
       </button>
 
       {open && (

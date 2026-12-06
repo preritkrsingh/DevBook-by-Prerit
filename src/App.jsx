@@ -43,6 +43,7 @@ export default function App() {
   const [sidebarFilter, setSidebarFilter] = useState('all'); // 'all' | 'todo'
   const [activeTab, setActiveTab] = useState('read'); // 'read' | 'quiz'
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileTocOpen, setMobileTocOpen] = useState(false);
   const [openSections, setOpenSections] = useState(() => {
     const initial = {};
     for (const s of allSections) initial[s.id] = true;
@@ -101,6 +102,7 @@ export default function App() {
     setSelectedId(id);
     setActiveTab('read');
     setMobileMenuOpen(false);
+    setMobileTocOpen(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -159,9 +161,9 @@ export default function App() {
     <div className="min-h-screen bg-[var(--background)] text-[var(--foreground)]">
       {/* Redesigned Top Navbar (56px) */}
       <header className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--background)]/95 backdrop-blur-sm">
-        <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6">
+        <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-2 sm:gap-4 px-3 sm:px-6">
           {/* Left: Mobile Toggle + Flat Brand + Subject/Skill Switcher */}
-          <div className="flex items-center gap-3">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             {view === 'workspace' && (
               <>
                 <Button
@@ -199,10 +201,10 @@ export default function App() {
               onClick={goToLanding}
               className="flex items-center gap-2 text-left cursor-pointer"
             >
-              <span className="flex h-7 w-7 items-center justify-center rounded-[6px] border border-[var(--border)] bg-[var(--card)] text-[var(--accent)]">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[6px] border border-[var(--border)] bg-[var(--card)] text-[var(--accent)]">
                 <Terminal size={15} strokeWidth={1.5} />
               </span>
-              <span className="text-[15px] font-medium leading-none text-[var(--foreground)]">
+              <span className="hidden text-[15px] font-medium leading-none text-[var(--foreground)] sm:inline">
                 DevBook
               </span>
               <span className="hidden text-[12px] text-[var(--subtle-foreground)] md:inline">
@@ -219,7 +221,7 @@ export default function App() {
           </div>
 
           {/* Right: Inline Search (no modal!) + Overview + Theme Toggle */}
-          <div className="flex flex-1 items-center justify-end gap-2">
+          <div className="flex min-w-0 flex-1 items-center justify-end gap-1.5 sm:gap-2">
             <InlineSearch guides={guides} onSelectGuide={selectGuide} />
 
             <Button
@@ -260,14 +262,34 @@ export default function App() {
       ) : (
       /* Main 3-Column Shell */
       <div className="mx-auto flex max-w-[1440px]">
+        {/* Mobile Drawer Backdrop */}
+        {mobileMenuOpen && (
+          <div
+            className="fixed inset-0 top-14 z-30 bg-black/50 lg:hidden"
+            onClick={() => setMobileMenuOpen(false)}
+          />
+        )}
+
         {/* Redesigned Sidebar (264px, hideable on desktop) */}
         <aside
           className={`${
-            mobileMenuOpen ? 'fixed inset-y-14 left-0 z-30 block w-[264px]' : 'hidden'
+            mobileMenuOpen ? 'fixed top-14 bottom-0 left-0 z-40 block w-[280px] shadow-2xl' : 'hidden'
           } ${
             sidebarOpen ? 'lg:sticky lg:top-14 lg:block lg:h-[calc(100vh-3.5rem)] lg:w-[264px]' : 'lg:hidden'
           } shrink-0 border-r border-[var(--border)] bg-[var(--background)] p-4 overflow-y-auto`}
         >
+          {/* Mobile Overview Link */}
+          <div className="mb-3 sm:hidden">
+            <Button
+              variant={!currentGuide ? 'secondary' : 'outline'}
+              size="sm"
+              onClick={() => selectGuide(null)}
+              className="w-full justify-start"
+            >
+              <Home size={16} strokeWidth={1.5} />
+              Workspace overview
+            </Button>
+          </div>
           {/* Active Subject Summary + All/Todo Filter */}
           <div className="rounded-[8px] border border-[var(--border)] bg-[var(--card)] p-3">
             <div className="flex items-center justify-between text-[12px]">
@@ -412,6 +434,39 @@ export default function App() {
                       <BrainCircuit size={16} strokeWidth={1.5} />
                       Practice ({currentGuide.quizItems.length})
                     </Button>
+                  </div>
+                )}
+
+                {/* Collapsible Mobile/Tablet Table of Contents */}
+                {activeTab === 'read' && currentGuide.headings.length > 0 && (
+                  <div className="mb-5 rounded-[8px] border border-[var(--border)] bg-[var(--card)] xl:hidden">
+                    <button
+                      type="button"
+                      onClick={() => setMobileTocOpen((v) => !v)}
+                      className="flex h-9 w-full items-center justify-between px-3 text-[12px] font-medium text-[var(--muted-foreground)] cursor-pointer"
+                    >
+                      <span>On this page ({currentGuide.headings.length})</span>
+                      {mobileTocOpen ? (
+                        <ChevronDown size={14} strokeWidth={1.5} />
+                      ) : (
+                        <ChevronRight size={14} strokeWidth={1.5} />
+                      )}
+                    </button>
+                    {mobileTocOpen && (
+                      <ul className="max-h-56 space-y-1 overflow-y-auto border-t border-[var(--border)] p-3 text-[12px]">
+                        {currentGuide.headings.map((h, i) => (
+                          <li key={`m-${h.id}-${i}`} className={h.level === 3 ? 'pl-3' : ''}>
+                            <a
+                              href={`#${h.id}`}
+                              onClick={() => setMobileTocOpen(false)}
+                              className="block truncate py-0.5 text-[var(--subtle-foreground)] hover:text-[var(--foreground)]"
+                            >
+                              {h.text}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
                 )}
 

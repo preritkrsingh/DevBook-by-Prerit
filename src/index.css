@@ -89,6 +89,8 @@
   line-height: 1.75;
   font-size: 0.95rem;
   color: var(--foreground);
+  overflow-wrap: break-word;
+  word-wrap: break-word;
 }
 
 .prose-docs h1 {
@@ -205,11 +207,13 @@
 /* Editorial diagram-design inline SVG container */
 .diagram-frame {
   margin: 1.5rem 0;
-  padding: 1rem;
+  padding: 0.75rem;
+  max-width: 100%;
   border-radius: 12px;
   border: 1px solid var(--border);
   background: var(--card);
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .diagram-frame svg {
