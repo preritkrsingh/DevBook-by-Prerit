@@ -1,0 +1,93 @@
+# DevBook by Prerit
+
+> **Engineering notes built for recall, not skimming.**  
+> A focused React + Vite study workspace for Backend Engineering and DSA, pairing structured technical guides with 440 interactive self-test questions, 98 inline SVG diagrams, and a 30-day spaced repetition tracker.
+
+![React](https://img.shields.io/badge/React-19-141415?style=flat-square&logo=react&logoColor=f59e0b)
+![Vite](https://img.shields.io/badge/Vite-8-141415?style=flat-square&logo=vite&logoColor=f59e0b)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-141415?style=flat-square&logo=tailwindcss&logoColor=f59e0b)
+![shadcn/ui](https://img.shields.io/badge/shadcn%2Fui-Graphite_Theme-141415?style=flat-square)
+![Guides](https://img.shields.io/badge/Guides-59-f59e0b?style=flat-square)
+![Questions](https://img.shields.io/badge/Active_Recall-440_Questions-f59e0b?style=flat-square)
+
+---
+
+## Highlights
+
+- **59 Complete Study Guides** — 6 encyclopedic Master Guides (`Java Language`, `Java for DSA`, `Collections`, `OOP`, `Concurrency`, `Modern Java & Backend Core`) plus 53 structured topic guides covering Java 21/25+.
+- **98 Inline SVG Diagrams** — Crisp, accessible, theme-adaptive architecture, memory, and lifecycle diagrams embedded directly inside the notes.
+- **Interactive Self-Test & Flashcards** — 440 active-recall questions parsed directly from topic Knowledge Tests with reveal-and-grade workflows and saved scores.
+- **30-Day Spaced Repetition Tracker** — Clickable `D0`, `D1`, `D3`, `D7`, `D15`, `D30` revision checkpoints and topic completion state persisted in `localStorage`.
+- **Subject / Skill Switcher** — Switch live between **Java 27** (full curriculum), **DSA in Java**, **Backend Engineering**, and **OOP & Design**.
+- **Inline Instant Search** — Anchored dropdown search across titles, sections, and guide text right inside the navbar.
+- **Two-Theme Graphite System** — Strict **Dark** and **Light** themes built on shadcn/ui CSS tokens, warm amber accents, pure `#000000` syntax-highlighted code blocks with one-click Copy, and a hideable desktop sidebar.
+
+---
+
+## Curriculum Inside the Active Book (Java 27)
+
+| Section | Focus | Guides |
+| :--- | :--- | :---: |
+| **Master Guides** | Complete encyclopedias for Language, DSA, Collections, OOP, Concurrency & Backend Core | 6 |
+| **Part 1: Learn the Basics** | Syntax, JVM Lifecycle, Data Types, Scopes, Casting, Strings, Math, Arrays, Conditionals, Loops | 10 |
+| **Part 2: Basics of OOP** | Classes & Objects, Attributes & Methods, Access Specifiers, `static`, `final`, Nested Classes, Packages | 7 |
+| **Part 3: More about OOP** | Object Lifecycle, Inheritance, Abstraction, Method Chaining, Encapsulation, Interfaces, Enums, `record`, Binding, Pass-by-Value | 12 |
+| **Part 4: Core & Modern Java** | Exceptions, Lambdas, Annotations, Modules, `Optional`, Dependency Injection, I/O, NIO.2 Files | 8 |
+| **Part 5: Collections** | `Array` vs `ArrayList`, `Set`, `Map` (`HashMap` treeification & LRU), `Queue`, `Deque`, `Stack`, `Iterator`, Generics/PECS | 8 |
+| **Part 6: Concurrency** | Threads, Project Loom Virtual Threads, Java Memory Model (JMM), `volatile` | 4 |
+| **Part 7: Utilities & Networking** | Cryptography, `java.time`, `HttpClient` & Sockets, Regular Expressions | 4 |
+
+---
+
+## Architecture & Project Structure
+
+```text
+DevBook-by-Prerit/
+├── index.html
+├── package.json
+├── vite.config.js
+├── scripts/
+│   └── generate-content.mjs        # Build-time Markdown -> guides.json & Q&A parser
+└── src/
+    ├── App.jsx                     # Navbar, hideable Sidebar, TOC & workspace routing
+    ├── index.css                   # Dark/Light shadcn CSS tokens, prose & diagram styles
+    ├── data/
+    │   └── guides.json             # Compiled 59 guides, 98 SVGs & 440 quiz items
+    ├── hooks/
+    │   └── useLocalStorage.js      # Persistent theme, progress, quiz scores & SR state
+    └── components/
+        ├── LandingPage.jsx         # Asymmetric split hero + tracks overview
+        ├── LearningLoopDiagram.jsx # Parametric 5-stage SVG learning loop
+        ├── DashboardHome.jsx       # Tabular stats, curriculum ledger & master refs
+        ├── SubjectSwitcher.jsx     # Track/skill filter dropdown
+        ├── InlineSearch.jsx        # Anchored navbar search dropdown
+        ├── MarkdownReader.jsx      # GFM + raw SVG + #000000 highlighted code blocks
+        ├── QuizMode.jsx            # Self-Test & Flashcard practice engine
+        ├── TrackerBar.jsx          # Completion toggle & D0-D30 spaced repetition
+        └── ui/                     # shadcn/ui primitives (Button, Card, Badge, Progress)
+```
+
+---
+
+## Getting Started
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/preritkrsingh/DevBook-by-Prerit.git
+cd DevBook-by-Prerit
+
+# 2. Install dependencies
+npm install
+
+# 3. Start the development server
+npm run dev
+
+# 4. Build for production
+npm run build
+```
+
+---
+
+## Author
+
+Built by **Prerit Kumar Singh** ([@preritkrsingh](https://github.com/preritkrsingh))
