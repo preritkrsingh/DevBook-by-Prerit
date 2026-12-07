@@ -100,10 +100,9 @@ function CodeBlock({ className, children }) {
 export default function MarkdownReader({ content, onNavigateLink }) {
   const cleanedContent = useMemo(
     () =>
-      String(content || '').replace(
-        /##\s+Table of Contents[\s\S]*?(?=\n---|\n##\s)/i,
-        ''
-      ),
+      String(content || '')
+        .replace(/(\n---\s*\n+)?##\s+Table of Contents[\s\S]*?(?=\n---\s*\n|\n##\s)/i, '\n')
+        .replace(/(\n---\s*){2,}/g, '\n---\n'),
     [content]
   );
 
