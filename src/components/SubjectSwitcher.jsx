@@ -6,7 +6,17 @@ export const SUBJECTS = [
     id: 'java-all',
     name: 'Java 27',
     subtitle: 'Full curriculum',
-    sectionIds: null, // all sections
+    sectionIds: [
+      '00_Master_Guides',
+      '01_Learn_the_Basics',
+      '02_Basics_of_OOP',
+      '03_More_about_OOP',
+      '04_Core_and_Modern_Java',
+      '05_Collections',
+      '06_Concurrency',
+      '07_Utilities',
+      '08_Functional_Programming',
+    ],
   },
   {
     id: 'dsa-track',
@@ -37,6 +47,12 @@ export const SUBJECTS = [
     name: 'OOP & Design',
     subtitle: 'Classes, patterns & polymorphism',
     sectionIds: ['02_Basics_of_OOP', '03_More_about_OOP'],
+  },
+  {
+    id: 'gate-cs',
+    name: 'GATE CS',
+    subtitle: 'Algorithms, complexity & graphs',
+    sectionIds: ['09_GATE_Algorithms'],
   },
 ];
 

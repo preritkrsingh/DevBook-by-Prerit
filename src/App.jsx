@@ -40,7 +40,7 @@ export default function App() {
   const [srProgress, setSrProgress] = useLocalStorage('devbook_sr', {});
   const [quizScores, setQuizScores] = useLocalStorage('devbook_quiz_scores', {});
 
-  const [sidebarFilter, setSidebarFilter] = useState('all'); // 'all' | 'todo'
+  const [sidebarFilter, setSidebarFilter] = useState('all'); // 'all' | 'todo' | 'done'
   const [activeTab, setActiveTab] = useState('read'); // 'read' | 'quiz'
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileTocOpen, setMobileTocOpen] = useState(false);
@@ -49,6 +49,27 @@ export default function App() {
     for (const s of allSections) initial[s.id] = true;
     return initial;
   });
+
+  // Ensure newly added sections (e.g. 09_GATE_Algorithms) default to expanded
+  useEffect(() => {
+    setOpenSections((prev) => {
+      let changed = false;
+      const next = { ...prev };
+      for (const s of allSections) {
+        if (next[s.id] === undefined) {
+          next[s.id] = true;
+          changed = true;
+        }
+      }
+      return changed ? next : prev;
+    });
+  }, [allSections]);
+
+  const setAllSectionsOpen = (open) => {
+    const next = {};
+    for (const s of sections) next[s.id] = open;
+    setOpenSections((prev) => ({ ...prev, ...next }));
+  };
 
   const activeSubject = useMemo(
     () => SUBJECTS.find((s) => s.id === activeSubjectId) || SUBJECTS[0],
@@ -290,41 +311,66 @@ export default function App() {
               Workspace overview
             </Button>
           </div>
-          {/* Active Subject Summary + All/Todo Filter */}
-          <div className="rounded-[8px] border border-[var(--border)] bg-[var(--card)] p-3">
-            <div className="flex items-center justify-between text-[12px]">
-              <span className="font-medium text-[var(--foreground)]">
-                {activeSubject.name}
-              </span>
-              <span className="font-mono tabular-nums text-[var(--subtle-foreground)]">
+          {/* Redesigned Sidebar Header: Track Progress + 3-State Filter + Expand/Collapse */}
+          <div className="rounded-[10px] border border-[var(--border)] bg-[var(--card)] p-3">
+            <div className="flex items-center justify-between gap-2">
+              <div className="min-w-0">
+                <div className="truncate text-[13px] font-medium text-[var(--foreground)]">
+                  {activeSubject.name}
+                </div>
+                <div className="truncate text-[11px] text-[var(--subtle-foreground)]">
+                  {activeSubject.subtitle}
+                </div>
+              </div>
+              <span className="shrink-0 font-mono text-[12px] tabular-nums text-[var(--foreground)]">
                 {completedInTrack}/{guides.length}
               </span>
             </div>
-            <Progress value={trackPct} className="mt-2" />
-            <div className="mt-3 grid grid-cols-2 gap-1 rounded-[6px] bg-[var(--muted)] p-0.5">
-              <button
-                type="button"
-                onClick={() => setSidebarFilter('all')}
-                className={`h-6 rounded-[4px] text-[11px] font-medium transition-colors duration-150 cursor-pointer ${
-                  sidebarFilter === 'all'
-                    ? 'bg-[var(--card)] text-[var(--foreground)]'
-                    : 'text-[var(--subtle-foreground)] hover:text-[var(--foreground)]'
-                }`}
-              >
-                All ({guides.length})
-              </button>
-              <button
-                type="button"
-                onClick={() => setSidebarFilter('todo')}
-                className={`h-6 rounded-[4px] text-[11px] font-medium transition-colors duration-150 cursor-pointer ${
-                  sidebarFilter === 'todo'
-                    ? 'bg-[var(--card)] text-[var(--foreground)]'
-                    : 'text-[var(--subtle-foreground)] hover:text-[var(--foreground)]'
-                }`}
-              >
-                Remaining ({guides.length - completedInTrack})
-              </button>
+            <Progress value={trackPct} className="mt-2.5" />
+
+            <div className="mt-3 grid grid-cols-3 gap-1 rounded-[6px] bg-[var(--muted)] p-0.5">
+              {[
+                { key: 'all', label: `All (${guides.length})` },
+                { key: 'todo', label: `Todo (${guides.length - completedInTrack})` },
+                { key: 'done', label: `Done (${completedInTrack})` },
+              ].map((tab) => (
+                <button
+                  key={tab.key}
+                  type="button"
+                  onClick={() => setSidebarFilter(tab.key)}
+                  className={`h-6 rounded-[4px] font-mono text-[11px] tabular-nums transition-colors duration-150 cursor-pointer ${
+                    sidebarFilter === tab.key
+                      ? 'bg-[var(--card)] font-medium text-[var(--foreground)]'
+                      : 'text-[var(--subtle-foreground)] hover:text-[var(--foreground)]'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
             </div>
+
+            {sections.length > 1 && (
+              <div className="mt-2.5 flex items-center justify-between border-t border-[var(--border)] pt-2 text-[11px] text-[var(--subtle-foreground)]">
+                <span>{sections.length} sections</span>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setAllSectionsOpen(true)}
+                    className="hover:text-[var(--foreground)] cursor-pointer"
+                  >
+                    Expand
+                  </button>
+                  <span>/</span>
+                  <button
+                    type="button"
+                    onClick={() => setAllSectionsOpen(false)}
+                    className="hover:text-[var(--foreground)] cursor-pointer"
+                  >
+                    Collapse
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Navigation Sections */}
@@ -333,23 +379,31 @@ export default function App() {
               const visibleGuides =
                 sidebarFilter === 'todo'
                   ? sec.guides.filter((g) => !completedGuides[g.id])
-                  : sec.guides;
+                  : sidebarFilter === 'done'
+                    ? sec.guides.filter((g) => Boolean(completedGuides[g.id]))
+                    : sec.guides;
               if (visibleGuides.length === 0) return null;
 
+              const secDone = sec.guides.filter((g) => completedGuides[g.id]).length;
               const isOpen = openSections[sec.id];
               return (
                 <div key={sec.id} className={secIdx === 0 ? 'mt-4' : 'mt-6'}>
                   <button
                     type="button"
                     onClick={() => toggleSection(sec.id)}
-                    className="mb-2 flex w-full items-center justify-between px-2 text-left text-[12px] font-medium text-[var(--subtle-foreground)] transition-colors duration-150 hover:text-[var(--foreground)] cursor-pointer"
+                    className="mb-2 flex w-full items-center justify-between gap-2 px-2 text-left text-[12px] font-medium text-[var(--subtle-foreground)] transition-colors duration-150 hover:text-[var(--foreground)] cursor-pointer"
                   >
                     <span className="truncate">{sec.title}</span>
-                    {isOpen ? (
-                      <ChevronDown size={14} strokeWidth={1.5} className="shrink-0" />
-                    ) : (
-                      <ChevronRight size={14} strokeWidth={1.5} className="shrink-0" />
-                    )}
+                    <span className="flex shrink-0 items-center gap-1.5">
+                      <span className="font-mono text-[11px] tabular-nums">
+                        {secDone}/{sec.guides.length}
+                      </span>
+                      {isOpen ? (
+                        <ChevronDown size={14} strokeWidth={1.5} />
+                      ) : (
+                        <ChevronRight size={14} strokeWidth={1.5} />
+                      )}
+                    </span>
                   </button>
 
                   {isOpen && (
