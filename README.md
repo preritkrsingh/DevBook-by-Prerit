@@ -1,23 +1,23 @@
 # DevBook by Prerit
 
 > **Engineering notes built for recall, not skimming.**  
-> A focused React + Vite study workspace for Backend Engineering, C, and Data Structures, pairing structured technical notes with 610 interactive self-test questions, 115 inline SVG diagrams, and a built-in study tools drawer.
+> A focused React + Vite study workspace for Java, Spring Boot, C, and Data Structures, pairing structured technical notes with 900 interactive self-test questions, 144 inline SVG diagrams, and a clean reading experience.
 
 ![React](https://img.shields.io/badge/React-19-141415?style=flat-square&logo=react&logoColor=f59e0b)
 ![Vite](https://img.shields.io/badge/Vite-8-141415?style=flat-square&logo=vite&logoColor=f59e0b)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-141415?style=flat-square&logo=tailwindcss&logoColor=f59e0b)
 ![shadcn/ui](https://img.shields.io/badge/shadcn%2Fui-Graphite_Theme-141415?style=flat-square)
-![Guides](https://img.shields.io/badge/Guides-76-f59e0b?style=flat-square)
-![Questions](https://img.shields.io/badge/Active_Recall-610_Questions-f59e0b?style=flat-square)
+![Topics](https://img.shields.io/badge/Topics-105-f59e0b?style=flat-square)
+![Questions](https://img.shields.io/badge/Active_Recall-900_Questions-f59e0b?style=flat-square)
 
 ---
 
 ## Highlights
 
-- **76 Complete Topics** — 6 Core References, 57 Java 21/25+ topic notes, **Programming in C**, and **Data Structures**.
-- **115 Inline SVG Diagrams** — Crisp, accessible, theme-adaptive architecture, memory, and data structure diagrams embedded directly inside the notes.
-- **Interactive Self-Test & Flashcards** — 610 active-recall questions with reveal-and-grade workflows and saved scores.
-- **Floating Study Tools Drawer** — Per-topic auto-saved scratchpad, bookmarks, reading progress bar, and quick navigation.
+- **105 Complete Topics** — 6 Core References, 57 Java 21/25+ topics, **29 Spring Boot topics**, **Programming in C**, and **Data Structures**.
+- **144 Inline SVG Diagrams** — Crisp, accessible, theme-adaptive architecture, memory, and distributed-systems diagrams embedded directly inside the notes.
+- **Interactive Self-Test & Flashcards** — 900 active-recall questions with reveal-and-grade workflows and saved scores.
+- **Floating Table of Contents** — Clean `Contents` floating button for quick section jumping while reading.
 - **30-Day Spaced Repetition Tracker** — Clickable `D0`, `D1`, `D3`, `D7`, `D15`, `D30` revision checkpoints and topic completion state persisted in `localStorage`.
 - **Subject / Skill Switcher** — Switch live between **Java 27** (full curriculum), **DSA in Java**, **Backend Engineering**, and **OOP & Design**.
 - **Inline Instant Search** — Anchored dropdown search across titles, sections, and guide text right inside the navbar.
@@ -40,6 +40,7 @@
 | **Part 8: Functional Programming** | High-Order Functions, Functional Interfaces, Functional Composition, Stream API | 4 |
 | **Programming in C** | C Basics & Operators, Recursion & Storage Classes, Pointers & Dynamic Memory, Arrays/Strings, Structs/Unions/File I/O | 5 |
 | **Data Structures** | Arrays & Matrices, Linked Lists, Stacks, Queues & Deques, Trees, BST & AVL, Binary Heaps, Graphs & DSU | 8 |
+| **Spring Boot (7 Sections)** | Spring Core/IoC/AOP, AutoConfiguration & Actuators, MVC/REST/Validation, Hibernate/JPA/Transactions, Security/JWT/OAuth2, Spring Cloud/Microservices, Testing & Production Blueprint | 29 |
 
 ---
 
