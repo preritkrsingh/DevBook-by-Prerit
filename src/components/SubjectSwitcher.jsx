@@ -26,9 +26,14 @@ export const SUBJECTS = [
   },
   {
     id: 'data-structures',
-    name: 'Data Structures',
-    subtitle: 'Arrays, trees, heaps & graphs',
-    sectionIds: ['10_Data_Structures'],
+    name: 'Data Structures & Algorithms',
+    subtitle: 'Complexity, trees, graphs & problem patterns',
+    sectionIds: [
+      '10_Data_Structures',
+      '18_Complexity_Search_and_Sort',
+      '19_Advanced_Graphs_and_Trees',
+      '20_Problem_Solving_Techniques',
+    ],
   },
   {
     id: 'spring-boot',
