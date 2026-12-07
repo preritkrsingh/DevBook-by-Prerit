@@ -37,10 +37,10 @@ export default function LandingPage({
             </Button>
             <Button
               variant="secondary"
-              onClick={() => onSelectSubject('dsa-track')}
+              onClick={() => onSelectSubject('programming-in-c')}
               className="h-11 px-5 text-[14px]"
             >
-              Browse DSA track
+              Programming in C (GATE 2027)
             </Button>
           </div>
 

@@ -4,12 +4,14 @@ import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
 import hljs from 'highlight.js/lib/core';
 import java from 'highlight.js/lib/languages/java';
+import c from 'highlight.js/lib/languages/c';
 import bash from 'highlight.js/lib/languages/bash';
 import json from 'highlight.js/lib/languages/json';
 import xml from 'highlight.js/lib/languages/xml';
 import { Check, Copy } from 'lucide-react';
 
 hljs.registerLanguage('java', java);
+hljs.registerLanguage('c', c);
 hljs.registerLanguage('bash', bash);
 hljs.registerLanguage('sh', bash);
 hljs.registerLanguage('json', json);

@@ -49,10 +49,10 @@ export const SUBJECTS = [
     sectionIds: ['02_Basics_of_OOP', '03_More_about_OOP'],
   },
   {
-    id: 'gate-cs',
-    name: 'GATE CS',
-    subtitle: 'Algorithms, complexity & graphs',
-    sectionIds: ['09_GATE_Algorithms'],
+    id: 'programming-in-c',
+    name: 'Programming in C',
+    subtitle: 'GATE 2027 syllabus',
+    sectionIds: ['09_Programming_in_C'],
   },
 ];
 
