@@ -33,6 +33,7 @@ export const SUBJECTS = [
       '18_Complexity_Search_and_Sort',
       '19_Advanced_Graphs_and_Trees',
       '20_Problem_Solving_Techniques',
+      '21_DSA_Pattern_Recognition',
     ],
   },
   {
