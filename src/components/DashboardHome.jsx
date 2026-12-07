@@ -12,14 +12,15 @@ export default function DashboardHome({
   onSelectGuide,
 }) {
   const totalTopics = guides.length;
-  const completedCount = Object.values(completedGuides).filter(Boolean).length;
+  const completedCount = guides.filter((g) => Boolean(completedGuides[g.id])).length;
   const pct = totalTopics ? Math.round((completedCount / totalTopics) * 100) : 0;
 
-  const quizzesTaken = Object.keys(quizScores).length;
+  const subjectQuizScores = guides.map((g) => quizScores[g.id]).filter(Boolean);
+  const quizzesTaken = subjectQuizScores.length;
   const avgQuiz =
     quizzesTaken > 0
       ? Math.round(
-          (Object.values(quizScores).reduce((sum, q) => sum + q.correct / q.total, 0) /
+          (subjectQuizScores.reduce((sum, q) => sum + q.correct / q.total, 0) /
             quizzesTaken) *
             100
         )
