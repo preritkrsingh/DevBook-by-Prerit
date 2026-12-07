@@ -9,7 +9,6 @@ export default function DashboardHome({
   guides,
   completedGuides,
   quizScores,
-  srProgress,
   onSelectGuide,
 }) {
   const totalTopics = guides.length;
@@ -26,12 +25,8 @@ export default function DashboardHome({
         )
       : null;
 
-  const totalSrChecks = Object.values(srProgress).reduce(
-    (sum, days) => sum + (Array.isArray(days) ? days.length : 0),
-    0
-  );
-
   const curriculumSections = sections.filter((s) => s.id !== '00_Master_Guides');
+  const coreRefs = sections.find((s) => s.id === '00_Master_Guides')?.guides || [];
 
   return (
     <div className="space-y-8">
@@ -40,18 +35,20 @@ export default function DashboardHome({
         <div className="flex flex-wrap items-center gap-2 text-[12px] text-[var(--subtle-foreground)]">
           <span className="font-mono">Active track</span>
           <span>/</span>
-          <span className="text-[var(--foreground)]">{subject.name} — {subject.subtitle}</span>
+          <span className="text-[var(--foreground)]">
+            {subject.name} — {subject.subtitle}
+          </span>
         </div>
         <h1 className="mt-2 text-[28px] font-medium tracking-[-0.02em] text-[var(--foreground)] sm:text-[32px]">
           {subject.name} workspace
         </h1>
         <p className="mt-1.5 max-w-2xl text-[14px] text-[var(--muted-foreground)]">
-          {totalTopics} structured guides, self-test quizzes, and 30-day spaced repetition tracking.
+          {totalTopics} structured topics with diagrams, examples, and active-recall practice tests.
         </p>
       </div>
 
-      {/* 3 Compact Stat Cards (Numbers Only, Tabular Figures) */}
-      <div className="grid gap-4 sm:grid-cols-3">
+      {/* 2 Compact Stat Cards (Numbers Only, Tabular Figures) */}
+      <div className="grid gap-4 sm:grid-cols-2">
         <Card className="p-5">
           <div className="text-[13px] text-[var(--subtle-foreground)]">
             Topics completed
@@ -75,30 +72,18 @@ export default function DashboardHome({
             </span>
           </div>
         </Card>
-
-        <Card className="p-5">
-          <div className="text-[13px] text-[var(--subtle-foreground)]">
-            Revision checkpoints
-          </div>
-          <div className="mt-2 flex items-baseline gap-2 font-mono text-[28px] font-medium leading-none tabular-nums text-[var(--foreground)]">
-            <span>{totalSrChecks}</span>
-            <span className="text-[14px] font-normal text-[var(--subtle-foreground)]">
-              logged
-            </span>
-          </div>
-        </Card>
       </div>
 
-      {/* Asymmetric Main Workbench: Curriculum Ledger (2/3) + Master References (1/3) */}
+      {/* Asymmetric Main Workbench */}
       <div className="grid gap-6 lg:grid-cols-12">
-        {/* Curriculum Mastery Ledger */}
-        <Card className="lg:col-span-8 overflow-hidden">
+        {/* Curriculum Ledger */}
+        <Card className={`${coreRefs.length > 0 ? 'lg:col-span-8' : 'lg:col-span-12'} overflow-hidden`}>
           <div className="flex items-center justify-between border-b border-[var(--border)] px-5 py-3.5">
             <h2 className="text-[14px] font-medium text-[var(--foreground)]">
               Curriculum ledger
             </h2>
             <span className="font-mono text-[12px] tabular-nums text-[var(--subtle-foreground)]">
-              {curriculumSections.length} parts
+              {curriculumSections.length} {curriculumSections.length === 1 ? 'section' : 'sections'}
             </span>
           </div>
           <div className="divide-y divide-[var(--border)]">
@@ -135,64 +120,38 @@ export default function DashboardHome({
           </div>
         </Card>
 
-        {/* Master References Column */}
-        <div className="space-y-4 lg:col-span-4">
-          <Card className="overflow-hidden">
-            <div className="border-b border-[var(--border)] px-5 py-3.5">
-              <h2 className="text-[14px] font-medium text-[var(--foreground)]">
-                Master references
-              </h2>
-            </div>
-            <div className="divide-y divide-[var(--border)]">
-              <button
-                type="button"
-                onClick={() => onSelectGuide('00_Master_Guides/Java_Language_Complete_Master_Guide')}
-                className="flex w-full items-start justify-between gap-3 p-5 text-left transition-colors duration-150 hover:bg-[var(--muted)] cursor-pointer"
-              >
-                <div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-[14px] font-medium text-[var(--foreground)]">
-                      Java Language &amp; JVM
-                    </span>
-                    <Badge variant="accent">Ref</Badge>
-                  </div>
-                  <p className="mt-1 text-[13px] text-[var(--muted-foreground)]">
-                    JVM internals, OOP, Generics, Streams, JMM, and Virtual Threads.
-                  </p>
-                </div>
-                <ArrowRight size={16} strokeWidth={1.5} className="mt-0.5 shrink-0 text-[var(--subtle-foreground)]" />
-              </button>
-
-              <button
-                type="button"
-                onClick={() => onSelectGuide('00_Master_Guides/Java_for_DSA_Complete_Master_Guide')}
-                className="flex w-full items-start justify-between gap-3 p-5 text-left transition-colors duration-150 hover:bg-[var(--muted)] cursor-pointer"
-              >
-                <div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-[14px] font-medium text-[var(--foreground)]">
-                      Java for DSA
-                    </span>
-                    <Badge variant="accent">Ref</Badge>
-                  </div>
-                  <p className="mt-1 text-[13px] text-[var(--muted-foreground)]">
-                    Fast I/O, bit tricks, overflow rules, Collections, and graph templates.
-                  </p>
-                </div>
-                <ArrowRight size={16} strokeWidth={1.5} className="mt-0.5 shrink-0 text-[var(--subtle-foreground)]" />
-              </button>
-            </div>
-          </Card>
-
-          <Card className="p-5">
-            <div className="text-[13px] font-medium text-[var(--foreground)]">
-              Platform roadmap
-            </div>
-            <p className="mt-1 text-[13px] text-[var(--muted-foreground)]">
-              DevBook by Prerit is structured for multiple engineering books. Java 27 is active; System Design and SQL tracks can be added as new folders.
-            </p>
-          </Card>
-        </div>
+        {/* Core References Column */}
+        {coreRefs.length > 0 && (
+          <div className="space-y-4 lg:col-span-4">
+            <Card className="overflow-hidden">
+              <div className="border-b border-[var(--border)] px-5 py-3.5">
+                <h2 className="text-[14px] font-medium text-[var(--foreground)]">
+                  Core references
+                </h2>
+              </div>
+              <div className="divide-y divide-[var(--border)]">
+                {coreRefs.slice(0, 4).map((ref) => (
+                  <button
+                    key={ref.id}
+                    type="button"
+                    onClick={() => onSelectGuide(ref.id)}
+                    className="flex w-full items-center justify-between gap-3 px-5 py-3.5 text-left transition-colors duration-150 hover:bg-[var(--muted)] cursor-pointer"
+                  >
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2">
+                        <span className="truncate text-[13px] font-medium text-[var(--foreground)]">
+                          {ref.title}
+                        </span>
+                        <Badge variant="accent">Ref</Badge>
+                      </div>
+                    </div>
+                    <ArrowRight size={15} strokeWidth={1.5} className="shrink-0 text-[var(--subtle-foreground)]" />
+                  </button>
+                ))}
+              </div>
+            </Card>
+          </div>
+        )}
       </div>
     </div>
   );

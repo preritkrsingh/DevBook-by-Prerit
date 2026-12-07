@@ -19,7 +19,7 @@ export default function LandingPage({
           <div className="mb-4 inline-flex items-center gap-2 font-mono text-[12px] text-[var(--subtle-foreground)]">
             <span>DevBook by Prerit</span>
             <span>/</span>
-            <span className="text-[var(--accent)]">Java 27 active</span>
+            <span className="text-[var(--accent)]">Java 27 · C · DSA</span>
           </div>
 
           <h1 className="text-[36px] font-medium leading-[1.08] tracking-[-0.025em] text-[var(--foreground)] sm:text-[48px]">
@@ -27,7 +27,7 @@ export default function LandingPage({
           </h1>
 
           <p className="mt-5 max-w-xl text-[15px] leading-[1.65] text-[var(--muted-foreground)]">
-            A calm study workspace for backend engineering and DSA. Read structured guides, test yourself with 440 active-recall questions, and log 30-day spaced repetition.
+            A calm study workspace for software engineering, C programming, and data structures. Read clear explanations, inspect diagrams, and test yourself with active-recall questions.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -37,10 +37,10 @@ export default function LandingPage({
             </Button>
             <Button
               variant="secondary"
-              onClick={() => onSelectSubject('programming-in-c')}
+              onClick={() => onSelectSubject('data-structures')}
               className="h-11 px-5 text-[14px]"
             >
-              Programming in C (GATE 2027)
+              Explore Data Structures
             </Button>
           </div>
 
@@ -51,7 +51,7 @@ export default function LandingPage({
                 {allGuidesCount}
               </div>
               <div className="text-[12px] text-[var(--subtle-foreground)]">
-                Study guides
+                Topics
               </div>
             </div>
             <div>
@@ -59,7 +59,7 @@ export default function LandingPage({
                 {totalQuizCount}
               </div>
               <div className="text-[12px] text-[var(--subtle-foreground)]">
-                Self-test questions
+                Practice questions
               </div>
             </div>
             <div>
@@ -73,7 +73,7 @@ export default function LandingPage({
           </div>
         </div>
 
-        {/* Right: Learning Loop Diagram (diagram-design skill) */}
+        {/* Right: Learning Loop Diagram */}
         <div className="lg:col-span-7">
           <LearningLoopDiagram />
         </div>
@@ -83,10 +83,10 @@ export default function LandingPage({
       <section className="mt-20 border-t border-[var(--border)] pt-12">
         <div className="mb-6">
           <h2 className="text-[20px] font-medium text-[var(--foreground)]">
-            Tracks inside DevBook
+            Subjects inside DevBook
           </h2>
           <p className="mt-1 text-[14px] text-[var(--muted-foreground)]">
-            Switch between focused skill tracks or study the full Java 27 curriculum.
+            Switch between focused engineering tracks anytime.
           </p>
         </div>
 
@@ -109,7 +109,7 @@ export default function LandingPage({
                 </p>
               </div>
               <div className="mt-5 inline-flex items-center gap-1.5 text-[12px] font-medium text-[var(--accent)]">
-                <span>Open track</span>
+                <span>Open subject</span>
                 <ArrowRight size={14} strokeWidth={1.5} />
               </div>
             </Card>

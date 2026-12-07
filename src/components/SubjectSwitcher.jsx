@@ -51,7 +51,7 @@ export const SUBJECTS = [
   {
     id: 'programming-in-c',
     name: 'Programming in C',
-    subtitle: 'GATE 2027 syllabus',
+    subtitle: 'Pointers, recursion & memory',
     sectionIds: ['09_Programming_in_C'],
   },
   {

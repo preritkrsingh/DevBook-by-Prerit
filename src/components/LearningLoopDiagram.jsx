@@ -1,8 +1,8 @@
 const STATIONS = [
   { name: 'Read Notes', sublabel: 'deep concepts', focal: false },
   { name: 'Feynman Check', sublabel: 'plain words', focal: false },
-  { name: 'Self-Test', sublabel: '440 questions', focal: true },
-  { name: 'Spaced Review', sublabel: 'D0 to D30', focal: false },
+  { name: 'Self-Test', sublabel: 'active recall', focal: true },
+  { name: 'Scratchpad', sublabel: 'key takeaways', focal: false },
   { name: 'Apply in Code', sublabel: 'DSA & backend', focal: false },
 ];
 

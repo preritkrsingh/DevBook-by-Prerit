@@ -98,6 +98,15 @@ function CodeBlock({ className, children }) {
 }
 
 export default function MarkdownReader({ content, onNavigateLink }) {
+  const cleanedContent = useMemo(
+    () =>
+      String(content || '').replace(
+        /##\s+Table of Contents[\s\S]*?(?=\n---|\n##\s)/i,
+        ''
+      ),
+    [content]
+  );
+
   return (
     <div className="prose-docs">
       <ReactMarkdown
@@ -163,7 +172,7 @@ export default function MarkdownReader({ content, onNavigateLink }) {
           },
         }}
       >
-        {content}
+        {cleanedContent}
       </ReactMarkdown>
     </div>
   );
