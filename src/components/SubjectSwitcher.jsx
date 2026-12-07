@@ -30,6 +30,20 @@ export const SUBJECTS = [
     subtitle: 'Arrays, trees, heaps & graphs',
     sectionIds: ['10_Data_Structures'],
   },
+  {
+    id: 'spring-boot',
+    name: 'Spring Boot',
+    subtitle: 'IoC, MVC, Data JPA, Security & Cloud',
+    sectionIds: [
+      '11_Spring_Foundations',
+      '12_Spring_Boot_Core',
+      '13_Spring_MVC_and_REST',
+      '14_Spring_Data_and_Hibernate',
+      '15_Spring_Security',
+      '16_Spring_Cloud_and_Microservices',
+      '17_Spring_Testing_and_Production',
+    ],
+  },
 ];
 
 export default function SubjectSwitcher({ activeSubjectId, onSelectSubject }) {

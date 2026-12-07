@@ -19,7 +19,7 @@ export default function LandingPage({
           <div className="mb-4 inline-flex items-center gap-2 font-mono text-[12px] text-[var(--subtle-foreground)]">
             <span>DevBook by Prerit</span>
             <span>/</span>
-            <span className="text-[var(--accent)]">Java 27 · C · DSA</span>
+            <span className="text-[var(--accent)]">Java 27 · Spring Boot · C · DSA</span>
           </div>
 
           <h1 className="text-[36px] font-medium leading-[1.08] tracking-[-0.025em] text-[var(--foreground)] sm:text-[48px]">
@@ -90,7 +90,7 @@ export default function LandingPage({
           </p>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {SUBJECTS.map((sub, idx) => (
             <Card
               key={sub.id}
