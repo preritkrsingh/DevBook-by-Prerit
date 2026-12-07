@@ -27,6 +27,7 @@ export const SUBJECTS = [
       '04_Core_and_Modern_Java',
       '06_Concurrency',
       '07_Utilities',
+      '08_Functional_Programming',
     ],
     guideFilter: (g) =>
       g.id !== '00_Master_Guides/Java_for_DSA_Complete_Master_Guide',
