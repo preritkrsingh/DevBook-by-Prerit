@@ -1,7 +1,7 @@
 # DevBook by Prerit
 
 > **Engineering notes built for recall, not skimming.**  
-> A focused React + Vite study workspace for Backend Engineering, DSA, and GATE CS, pairing structured technical guides with 530 interactive self-test questions, 107 inline SVG diagrams, and a 30-day spaced repetition tracker.
+> A focused React + Vite study workspace for Backend Engineering, DSA, and GATE 2027 Programming in C, pairing structured technical guides with 530 interactive self-test questions, 107 inline SVG diagrams, and a 30-day spaced repetition tracker.
 
 ![React](https://img.shields.io/badge/React-19-141415?style=flat-square&logo=react&logoColor=f59e0b)
 ![Vite](https://img.shields.io/badge/Vite-8-141415?style=flat-square&logo=vite&logoColor=f59e0b)
@@ -14,7 +14,7 @@
 
 ## Highlights
 
-- **68 Complete Study Guides** — 6 encyclopedic Master Guides, 57 Java 21/25+ topic guides, and a dedicated **GATE CS — Algorithms** track.
+- **68 Complete Study Guides** — 6 encyclopedic Master Guides, 57 Java 21/25+ topic guides, and a dedicated **Programming in C (GATE 2027)** subject.
 - **107 Inline SVG Diagrams** — Crisp, accessible, theme-adaptive architecture, memory, and algorithm diagrams embedded directly inside the notes.
 - **Interactive Self-Test & Flashcards** — 530 active-recall questions parsed directly from topic Knowledge Tests with reveal-and-grade workflows and saved scores.
 - **30-Day Spaced Repetition Tracker** — Clickable `D0`, `D1`, `D3`, `D7`, `D15`, `D30` revision checkpoints and topic completion state persisted in `localStorage`.
@@ -37,7 +37,7 @@
 | **Part 6: Concurrency** | Threads, Project Loom Virtual Threads, Java Memory Model (JMM), `volatile` | 4 |
 | **Part 7: Utilities & Networking** | Cryptography, `java.time`, `HttpClient` & Sockets, Regular Expressions | 4 |
 | **Part 8: Functional Programming** | High-Order Functions, Functional Interfaces, Functional Composition, Stream API | 4 |
-| **GATE CS — Algorithms** | Asymptotics & Recurrences, Divide & Conquer/Sorting, Greedy, Dynamic Programming, Graph Algorithms | 5 |
+| **Programming in C (GATE 2027)** | C Basics & Operators, Recursion & Storage Classes, Pointers & Dynamic Memory, Arrays/Strings, Structs/Unions/File I/O | 5 |
 
 ---
 
