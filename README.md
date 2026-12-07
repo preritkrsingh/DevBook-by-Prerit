@@ -1,7 +1,7 @@
 # DevBook by Prerit
 
 > **Engineering notes built for recall, not skimming.**  
-> A focused React + Vite study workspace for Backend Engineering, DSA, and GATE 2027, pairing structured technical guides with 610 interactive self-test questions, 115 inline SVG diagrams, and a 30-day spaced repetition tracker.
+> A focused React + Vite study workspace for Backend Engineering, C, and Data Structures, pairing structured technical notes with 610 interactive self-test questions, 115 inline SVG diagrams, and a built-in study tools drawer.
 
 ![React](https://img.shields.io/badge/React-19-141415?style=flat-square&logo=react&logoColor=f59e0b)
 ![Vite](https://img.shields.io/badge/Vite-8-141415?style=flat-square&logo=vite&logoColor=f59e0b)
@@ -14,9 +14,10 @@
 
 ## Highlights
 
-- **76 Complete Study Guides** — 6 encyclopedic Master Guides, 57 Java 21/25+ topic guides, **Programming in C (GATE 2027)**, and **Data Structures**.
+- **76 Complete Topics** — 6 Core References, 57 Java 21/25+ topic notes, **Programming in C**, and **Data Structures**.
 - **115 Inline SVG Diagrams** — Crisp, accessible, theme-adaptive architecture, memory, and data structure diagrams embedded directly inside the notes.
-- **Interactive Self-Test & Flashcards** — 610 active-recall questions parsed directly from topic Knowledge Tests with reveal-and-grade workflows and saved scores.
+- **Interactive Self-Test & Flashcards** — 610 active-recall questions with reveal-and-grade workflows and saved scores.
+- **Floating Study Tools Drawer** — Per-topic auto-saved scratchpad, bookmarks, reading progress bar, and quick navigation.
 - **30-Day Spaced Repetition Tracker** — Clickable `D0`, `D1`, `D3`, `D7`, `D15`, `D30` revision checkpoints and topic completion state persisted in `localStorage`.
 - **Subject / Skill Switcher** — Switch live between **Java 27** (full curriculum), **DSA in Java**, **Backend Engineering**, and **OOP & Design**.
 - **Inline Instant Search** — Anchored dropdown search across titles, sections, and guide text right inside the navbar.
@@ -28,7 +29,7 @@
 
 | Section | Focus | Guides |
 | :--- | :--- | :---: |
-| **Master Guides** | Complete encyclopedias for Language, DSA, Collections, OOP, Concurrency & Backend Core | 6 |
+| **Core References** | Complete references for Language, DSA, Collections, OOP, Concurrency & Backend Core | 6 |
 | **Part 1: Learn the Basics** | Syntax, JVM Lifecycle, Data Types, Scopes, Casting, Strings, Math, Arrays, Conditionals, Loops | 10 |
 | **Part 2: Basics of OOP** | Classes & Objects, Attributes & Methods, Access Specifiers, `static`, `final`, Nested Classes, Packages | 7 |
 | **Part 3: More about OOP** | Object Lifecycle, Inheritance, Abstraction, Method Chaining, Encapsulation, Interfaces, Enums, `record`, Binding, Pass-by-Value | 12 |
@@ -37,7 +38,7 @@
 | **Part 6: Concurrency** | Threads, Project Loom Virtual Threads, Java Memory Model (JMM), `volatile` | 4 |
 | **Part 7: Utilities & Networking** | Cryptography, `java.time`, `HttpClient` & Sockets, Regular Expressions | 4 |
 | **Part 8: Functional Programming** | High-Order Functions, Functional Interfaces, Functional Composition, Stream API | 4 |
-| **Programming in C (GATE 2027)** | C Basics & Operators, Recursion & Storage Classes, Pointers & Dynamic Memory, Arrays/Strings, Structs/Unions/File I/O | 5 |
+| **Programming in C** | C Basics & Operators, Recursion & Storage Classes, Pointers & Dynamic Memory, Arrays/Strings, Structs/Unions/File I/O | 5 |
 | **Data Structures** | Arrays & Matrices, Linked Lists, Stacks, Queues & Deques, Trees, BST & AVL, Binary Heaps, Graphs & DSU | 8 |
 
 ---
