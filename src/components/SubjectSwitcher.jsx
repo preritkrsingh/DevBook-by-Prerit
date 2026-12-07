@@ -54,6 +54,12 @@ export const SUBJECTS = [
     subtitle: 'GATE 2027 syllabus',
     sectionIds: ['09_Programming_in_C'],
   },
+  {
+    id: 'data-structures',
+    name: 'Data Structures',
+    subtitle: 'Arrays, trees, heaps & graphs',
+    sectionIds: ['10_Data_Structures'],
+  },
 ];
 
 export default function SubjectSwitcher({ activeSubjectId, onSelectSubject }) {
