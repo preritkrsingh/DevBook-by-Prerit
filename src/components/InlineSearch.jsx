@@ -74,8 +74,8 @@ export default function InlineSearch({ guides, onSelectGuide }) {
   };
 
   return (
-    <div ref={containerRef} className="relative min-w-0 flex-1 sm:max-w-xs md:max-w-sm">
-      <div className="flex h-9 items-center gap-2 rounded-[8px] border border-[var(--border)] bg-[var(--card)] px-2.5 sm:px-3 transition-colors duration-150 focus-within:border-[var(--accent)]/50 focus-within:ring-2 focus-within:ring-[var(--ring)]">
+    <div ref={containerRef} className="relative min-w-0 flex-1 sm:max-w-xs">
+      <div className="flex h-8 items-center gap-2 rounded-[8px] border border-[var(--border)] bg-[var(--muted)]/60 px-2.5 transition-colors duration-150 focus-within:border-[var(--accent)]/50 focus-within:bg-[var(--card)] focus-within:ring-2 focus-within:ring-[var(--ring)]">
         <Search size={16} strokeWidth={1.5} className="shrink-0 text-[var(--subtle-foreground)]" />
         <input
           ref={inputRef}

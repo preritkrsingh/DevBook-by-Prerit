@@ -8,9 +8,8 @@ import QuizMode from './components/QuizMode';
 import TrackerBar from './components/TrackerBar';
 import DashboardHome from './components/DashboardHome';
 import LandingPage from './components/LandingPage';
-import RightSidebar from './components/RightSidebar';
+import TocFloatingButton from './components/TocFloatingButton';
 import { Button } from './components/ui/button';
-import { Progress } from './components/ui/progress';
 import {
   Sun,
   Moon,
@@ -19,16 +18,13 @@ import {
   ChevronDown,
   ChevronRight,
   Check,
-  Bookmark,
   BookOpen,
   BrainCircuit,
   Home,
   ArrowLeft,
   ArrowRight,
-  Terminal,
   PanelLeftClose,
   PanelLeftOpen,
-  PanelRightOpen,
 } from 'lucide-react';
 
 export default function App() {
@@ -40,14 +36,11 @@ export default function App() {
   const [activeSubjectId, setActiveSubjectId] = useLocalStorage('devbook_subject', 'java-all');
   const [selectedId, setSelectedId] = useLocalStorage('devbook_selected', null);
   const [completedGuides, setCompletedGuides] = useLocalStorage('devbook_completed', {});
-  const [bookmarks, setBookmarks] = useLocalStorage('devbook_bookmarks', {});
-  const [scratchpad, setScratchpad] = useLocalStorage('devbook_scratchpad', {});
   const [quizScores, setQuizScores] = useLocalStorage('devbook_quiz_scores', {});
 
   const [sidebarFilter, setSidebarFilter] = useState('all'); // 'all' | 'todo' | 'done'
   const [activeTab, setActiveTab] = useState('read'); // 'read' | 'quiz'
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [rightSidebarOpen, setRightSidebarOpen] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
 
   const [openSections, setOpenSections] = useState(() => {
@@ -101,21 +94,13 @@ export default function App() {
 
   const { sections, guides } = useMemo(() => {
     const allowedSecIds = activeSubject.sectionIds;
-    const guideFilter = activeSubject.guideFilter;
-
-    const filteredSections = allSections
-      .filter((sec) => !allowedSecIds || allowedSecIds.includes(sec.id))
-      .map((sec) => ({
-        ...sec,
-        guides: sec.guides.filter((g) => (!guideFilter ? true : guideFilter(g))),
-      }))
-      .filter((sec) => sec.guides.length > 0);
-
+    const filteredSections = allSections.filter(
+      (sec) => !allowedSecIds || allowedSecIds.includes(sec.id)
+    );
     const allowedGuideIds = new Set(
       filteredSections.flatMap((sec) => sec.guides.map((g) => g.id))
     );
     const filteredGuides = allGuides.filter((g) => allowedGuideIds.has(g.id));
-
     return { sections: filteredSections, guides: filteredGuides };
   }, [allSections, allGuides, activeSubject]);
 
@@ -129,11 +114,6 @@ export default function App() {
     currentIndex >= 0 && currentIndex < guides.length - 1
       ? guides[currentIndex + 1]
       : null;
-
-  const bookmarkedGuides = useMemo(
-    () => allGuides.filter((g) => Boolean(bookmarks[g.id])),
-    [allGuides, bookmarks]
-  );
 
   const selectGuide = (id) => {
     setView('workspace');
@@ -178,18 +158,8 @@ export default function App() {
     setCompletedGuides((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
-  const toggleBookmark = (id) => {
-    setBookmarks((prev) => ({ ...prev, [id]: !prev[id] }));
-  };
-
   const saveQuizScore = (id, scoreObj) => {
     setQuizScores((prev) => ({ ...prev, [id]: scoreObj }));
-  };
-
-  const noteKey = currentGuide ? currentGuide.id : '__general__';
-  const noteText = scratchpad[noteKey] || '';
-  const updateNoteText = (val) => {
-    setScratchpad((prev) => ({ ...prev, [noteKey]: val }));
   };
 
   const completedInTrack = guides.filter((g) => completedGuides[g.id]).length;
@@ -212,18 +182,17 @@ export default function App() {
         </div>
       )}
 
-      {/* Redesigned Top Navbar (56px) */}
+      {/* Unslopped Top Navbar (56px, flat typography + quiet controls) */}
       <header className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--background)]/95 backdrop-blur-sm">
-        <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-2 px-3 sm:gap-4 sm:px-6">
-          {/* Left: Sidebar Toggle + Brand + Subject Switcher */}
+        <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-6">
+          {/* Left: Sidebar Toggle + Flat Wordmark + Quiet Subject Switcher */}
           <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             {view === 'workspace' && (
               <>
-                <Button
-                  size="icon"
-                  variant="ghost"
+                <button
+                  type="button"
                   onClick={() => setMobileMenuOpen((v) => !v)}
-                  className="lg:hidden"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-[8px] text-[var(--muted-foreground)] transition-colors duration-150 hover:bg-[var(--muted)] hover:text-[var(--foreground)] lg:hidden cursor-pointer"
                   aria-label="Toggle navigation"
                 >
                   {mobileMenuOpen ? (
@@ -231,12 +200,11 @@ export default function App() {
                   ) : (
                     <Menu size={16} strokeWidth={1.5} />
                   )}
-                </Button>
-                <Button
-                  size="icon"
-                  variant="ghost"
+                </button>
+                <button
+                  type="button"
                   onClick={() => setSidebarOpen((v) => !v)}
-                  className="hidden lg:inline-flex"
+                  className="hidden h-8 w-8 items-center justify-center rounded-[8px] text-[var(--muted-foreground)] transition-colors duration-150 hover:bg-[var(--muted)] hover:text-[var(--foreground)] lg:inline-flex cursor-pointer"
                   aria-label={sidebarOpen ? 'Hide sidebar' : 'Show sidebar'}
                   title={sidebarOpen ? 'Hide sidebar' : 'Show sidebar'}
                 >
@@ -245,27 +213,24 @@ export default function App() {
                   ) : (
                     <PanelLeftOpen size={16} strokeWidth={1.5} />
                   )}
-                </Button>
+                </button>
               </>
             )}
 
             <button
               type="button"
               onClick={goToLanding}
-              className="flex items-center gap-2 text-left cursor-pointer"
+              className="flex items-baseline gap-1.5 text-left cursor-pointer"
             >
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[6px] border border-[var(--border)] bg-[var(--card)] text-[var(--accent)]">
-                <Terminal size={15} strokeWidth={1.5} />
-              </span>
-              <span className="hidden text-[15px] font-medium leading-none text-[var(--foreground)] sm:inline">
+              <span className="text-[15px] font-medium tracking-[-0.01em] text-[var(--foreground)]">
                 DevBook
               </span>
-              <span className="hidden text-[12px] text-[var(--subtle-foreground)] md:inline">
+              <span className="hidden text-[12px] text-[var(--subtle-foreground)] sm:inline">
                 by Prerit
               </span>
             </button>
 
-            <span className="hidden text-[var(--border)] sm:inline">/</span>
+            <span className="text-[var(--border)]">/</span>
 
             <SubjectSwitcher
               activeSubjectId={activeSubject.id}
@@ -274,23 +239,25 @@ export default function App() {
           </div>
 
           {/* Right: Inline Search + Overview + Theme Toggle */}
-          <div className="flex min-w-0 flex-1 items-center justify-end gap-1.5 sm:gap-2">
+          <div className="flex min-w-0 flex-1 items-center justify-end gap-2">
             <InlineSearch guides={guides} onSelectGuide={selectGuide} />
 
-            <Button
-              variant={view === 'workspace' && !currentGuide ? 'secondary' : 'ghost'}
-              size="sm"
+            <button
+              type="button"
               onClick={() => selectGuide(null)}
-              className="hidden sm:inline-flex"
+              className={`hidden h-8 items-center gap-1.5 rounded-[8px] px-2.5 text-[13px] transition-colors duration-150 sm:inline-flex cursor-pointer ${
+                view === 'workspace' && !currentGuide
+                  ? 'bg-[var(--muted)] font-medium text-[var(--foreground)]'
+                  : 'text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)]'
+              }`}
             >
-              <Home size={16} strokeWidth={1.5} />
               Overview
-            </Button>
+            </button>
 
-            <Button
-              size="icon"
-              variant="outline"
+            <button
+              type="button"
               onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] text-[var(--muted-foreground)] transition-colors duration-150 hover:bg-[var(--muted)] hover:text-[var(--foreground)] cursor-pointer"
               aria-label="Toggle theme"
               title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
             >
@@ -299,7 +266,7 @@ export default function App() {
               ) : (
                 <Moon size={16} strokeWidth={1.5} />
               )}
-            </Button>
+            </button>
           </div>
         </div>
       </header>
@@ -324,73 +291,71 @@ export default function App() {
               />
             )}
 
-            {/* Redesigned Left Sidebar */}
+            {/* New Unslopped Left Sidebar (No bulky box, clean flat editorial hierarchy) */}
             <aside
               className={`${
                 mobileMenuOpen
-                  ? 'fixed top-14 bottom-0 left-0 z-40 block w-[280px] shadow-2xl'
+                  ? 'fixed top-14 bottom-0 left-0 z-40 block w-[272px] shadow-2xl'
                   : 'hidden'
               } ${
                 sidebarOpen
-                  ? 'lg:sticky lg:top-14 lg:block lg:h-[calc(100vh-3.5rem)] lg:w-[272px]'
+                  ? 'lg:sticky lg:top-14 lg:block lg:h-[calc(100vh-3.5rem)] lg:w-[260px]'
                   : 'lg:hidden'
-              } shrink-0 border-r border-[var(--border)] bg-[var(--background)] p-4 overflow-y-auto`}
+              } shrink-0 border-r border-[var(--border)] bg-[var(--background)] px-3 py-4 overflow-y-auto`}
             >
               {/* Mobile Overview Link */}
               <div className="mb-3 sm:hidden">
-                <Button
-                  variant={!currentGuide ? 'secondary' : 'outline'}
-                  size="sm"
+                <button
+                  type="button"
                   onClick={() => selectGuide(null)}
-                  className="w-full justify-start"
+                  className="flex h-8 w-full items-center gap-2 rounded-[8px] px-2 text-[13px] font-medium text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)] cursor-pointer"
                 >
-                  <Home size={16} strokeWidth={1.5} />
-                  Workspace overview
-                </Button>
+                  <Home size={15} strokeWidth={1.5} />
+                  <span>Overview</span>
+                </button>
               </div>
 
-              {/* Track Progress & Controls */}
-              <div className="rounded-[10px] border border-[var(--border)] bg-[var(--card)] p-3">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="min-w-0">
-                    <div className="truncate text-[13px] font-medium text-[var(--foreground)]">
-                      {activeSubject.name}
-                    </div>
-                    <div className="truncate text-[11px] text-[var(--subtle-foreground)]">
-                      {activeSubject.subtitle}
-                    </div>
-                  </div>
-                  <span className="shrink-0 font-mono text-[12px] tabular-nums text-[var(--foreground)]">
+              {/* Minimal Track Summary (No card box) */}
+              <div className="px-2 pb-3 border-b border-[var(--border)]">
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="truncate text-[13px] font-medium text-[var(--foreground)]">
+                    {activeSubject.name}
+                  </span>
+                  <span className="shrink-0 font-mono text-[11px] tabular-nums text-[var(--subtle-foreground)]">
                     {completedInTrack}/{guides.length}
                   </span>
                 </div>
-                <Progress value={trackPct} className="mt-2.5" />
-
-                <div className="mt-3 grid grid-cols-3 gap-1 rounded-[6px] bg-[var(--muted)] p-0.5">
-                  {[
-                    { key: 'all', label: `All (${guides.length})` },
-                    { key: 'todo', label: `Todo (${guides.length - completedInTrack})` },
-                    { key: 'done', label: `Done (${completedInTrack})` },
-                  ].map((tab) => (
-                    <button
-                      key={tab.key}
-                      type="button"
-                      onClick={() => setSidebarFilter(tab.key)}
-                      className={`h-6 rounded-[4px] font-mono text-[11px] tabular-nums transition-colors duration-150 cursor-pointer ${
-                        sidebarFilter === tab.key
-                          ? 'bg-[var(--card)] font-medium text-[var(--foreground)]'
-                          : 'text-[var(--subtle-foreground)] hover:text-[var(--foreground)]'
-                      }`}
-                    >
-                      {tab.label}
-                    </button>
-                  ))}
+                <div className="mt-2 h-[2px] w-full overflow-hidden rounded-full bg-[var(--muted)]">
+                  <div
+                    className="h-full bg-[var(--accent)] transition-[width] duration-300"
+                    style={{ width: `${trackPct}%` }}
+                  />
                 </div>
 
-                {sections.length > 1 && (
-                  <div className="mt-2.5 flex items-center justify-between border-t border-[var(--border)] pt-2 text-[11px] text-[var(--subtle-foreground)]">
-                    <span>{sections.length} sections</span>
-                    <div className="flex items-center gap-2">
+                {/* Quiet Inline Filters & Expand/Collapse */}
+                <div className="mt-3 flex items-center justify-between text-[11px]">
+                  <div className="flex items-center gap-2.5">
+                    {[
+                      { key: 'all', label: 'All' },
+                      { key: 'todo', label: 'Todo' },
+                      { key: 'done', label: 'Done' },
+                    ].map((tab) => (
+                      <button
+                        key={tab.key}
+                        type="button"
+                        onClick={() => setSidebarFilter(tab.key)}
+                        className={`transition-colors duration-150 cursor-pointer ${
+                          sidebarFilter === tab.key
+                            ? 'font-medium text-[var(--foreground)]'
+                            : 'text-[var(--subtle-foreground)] hover:text-[var(--foreground)]'
+                        }`}
+                      >
+                        {tab.label}
+                      </button>
+                    ))}
+                  </div>
+                  {sections.length > 1 && (
+                    <div className="flex items-center gap-1.5 text-[var(--subtle-foreground)]">
                       <button
                         type="button"
                         onClick={() => setAllSectionsOpen(true)}
@@ -398,7 +363,7 @@ export default function App() {
                       >
                         Expand
                       </button>
-                      <span>/</span>
+                      <span>·</span>
                       <button
                         type="button"
                         onClick={() => setAllSectionsOpen(false)}
@@ -407,12 +372,12 @@ export default function App() {
                         Collapse
                       </button>
                     </div>
-                  </div>
-                )}
+                  )}
+                </div>
               </div>
 
               {/* Navigation Sections */}
-              <nav className="mt-2">
+              <nav className="mt-1">
                 {sections.map((sec, secIdx) => {
                   const visibleGuides =
                     sidebarFilter === 'todo'
@@ -429,7 +394,7 @@ export default function App() {
                       <button
                         type="button"
                         onClick={() => toggleSection(sec.id)}
-                        className="mb-2 flex w-full items-center justify-between gap-2 px-2 text-left text-[12px] font-medium text-[var(--subtle-foreground)] transition-colors duration-150 hover:text-[var(--foreground)] cursor-pointer"
+                        className="mb-1.5 flex w-full items-center justify-between gap-2 px-2 text-left text-[12px] font-medium text-[var(--subtle-foreground)] transition-colors duration-150 hover:text-[var(--foreground)] cursor-pointer"
                       >
                         <span className="truncate">{sec.title}</span>
                         <span className="flex shrink-0 items-center gap-1.5">
@@ -449,7 +414,6 @@ export default function App() {
                           {visibleGuides.map((g, gIdx) => {
                             const isActive = g.id === selectedId;
                             const isDone = Boolean(completedGuides[g.id]);
-                            const isSaved = Boolean(bookmarks[g.id]);
                             return (
                               <button
                                 key={g.id}
@@ -457,32 +421,29 @@ export default function App() {
                                 onClick={() => selectGuide(g.id)}
                                 className={`flex h-8 w-full items-center justify-between gap-2 rounded-[8px] px-2 text-left text-[13px] transition-colors duration-150 cursor-pointer ${
                                   isActive
-                                    ? 'bg-[var(--muted)] font-medium text-[var(--foreground)] shadow-[inset_2px_0_0_var(--accent)]'
-                                    : 'text-[var(--muted-foreground)] hover:bg-[var(--muted)]/60 hover:text-[var(--foreground)]'
+                                    ? 'bg-[var(--muted)] font-medium text-[var(--foreground)]'
+                                    : 'text-[var(--muted-foreground)] hover:bg-[var(--muted)]/50 hover:text-[var(--foreground)]'
                                 }`}
                               >
                                 <span className="flex min-w-0 items-center gap-2">
-                                  <span className="w-5 shrink-0 font-mono text-[11px] tabular-nums text-[var(--subtle-foreground)]">
+                                  <span
+                                    className={`w-5 shrink-0 font-mono text-[11px] tabular-nums ${
+                                      isActive
+                                        ? 'text-[var(--accent)]'
+                                        : 'text-[var(--subtle-foreground)]'
+                                    }`}
+                                  >
                                     {String(gIdx + 1).padStart(2, '0')}
                                   </span>
                                   <span className="truncate">{g.title}</span>
                                 </span>
-                                <span className="flex shrink-0 items-center gap-1">
-                                  {isSaved && (
-                                    <Bookmark
-                                      size={12}
-                                      strokeWidth={1.5}
-                                      className="fill-current text-[var(--accent)]"
-                                    />
-                                  )}
-                                  {isDone && (
-                                    <Check
-                                      size={14}
-                                      strokeWidth={1.75}
-                                      className="text-[var(--positive)]"
-                                    />
-                                  )}
-                                </span>
+                                {isDone && (
+                                  <Check
+                                    size={14}
+                                    strokeWidth={1.75}
+                                    className="shrink-0 text-[var(--positive)]"
+                                  />
+                                )}
                               </button>
                             );
                           })}
@@ -512,8 +473,6 @@ export default function App() {
                       guide={currentGuide}
                       isCompleted={Boolean(completedGuides[currentGuide.id])}
                       onToggleComplete={() => toggleComplete(currentGuide.id)}
-                      isBookmarked={Boolean(bookmarks[currentGuide.id])}
-                      onToggleBookmark={() => toggleBookmark(currentGuide.id)}
                     />
 
                     {/* Notes vs Practice Tabs */}
@@ -621,35 +580,10 @@ export default function App() {
         </div>
       </footer>
 
-      {/* Floating Button for Right Sidebar */}
-      <button
-        type="button"
-        onClick={() => setRightSidebarOpen(true)}
-        aria-label="Open study tools sidebar"
-        title="Open study tools"
-        className="fixed right-5 bottom-5 z-30 inline-flex h-10 items-center gap-2 rounded-[10px] border border-[var(--border)] bg-[var(--card)] px-3.5 text-[13px] font-medium text-[var(--foreground)] shadow-lg transition-colors duration-150 hover:bg-[var(--muted)] cursor-pointer"
-      >
-        <PanelRightOpen size={16} strokeWidth={1.5} className="text-[var(--accent)]" />
-        <span className="hidden sm:inline">Tools</span>
-        {bookmarkedGuides.length > 0 && (
-          <span className="rounded-[4px] bg-[var(--accent-soft)] px-1.5 py-0.5 font-mono text-[11px] tabular-nums text-[var(--accent)]">
-            {bookmarkedGuides.length}
-          </span>
-        )}
-      </button>
-
-      {/* Right Sidebar Drawer */}
-      <RightSidebar
-        isOpen={rightSidebarOpen}
-        onClose={() => setRightSidebarOpen(false)}
-        currentGuide={currentGuide}
-        noteText={noteText}
-        onChangeNote={updateNoteText}
-        bookmarkedGuides={bookmarkedGuides}
-        onSelectGuide={selectGuide}
-        onOpenPractice={() => setActiveTab('quiz')}
-        nextGuide={nextGuide}
-      />
+      {/* Floating Button for Table of Contents ONLY */}
+      {view === 'workspace' && currentGuide && activeTab === 'read' && (
+        <TocFloatingButton headings={currentGuide.headings} />
+      )}
     </div>
   );
 }
