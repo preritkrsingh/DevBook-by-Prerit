@@ -1,22 +1,22 @@
 # DevBook by Prerit
 
 > **Engineering notes built for recall, not skimming.**  
-> A focused React + Vite study workspace for Backend Engineering, DSA, and GATE 2027 Programming in C, pairing structured technical guides with 530 interactive self-test questions, 107 inline SVG diagrams, and a 30-day spaced repetition tracker.
+> A focused React + Vite study workspace for Backend Engineering, DSA, and GATE 2027, pairing structured technical guides with 610 interactive self-test questions, 115 inline SVG diagrams, and a 30-day spaced repetition tracker.
 
 ![React](https://img.shields.io/badge/React-19-141415?style=flat-square&logo=react&logoColor=f59e0b)
 ![Vite](https://img.shields.io/badge/Vite-8-141415?style=flat-square&logo=vite&logoColor=f59e0b)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-141415?style=flat-square&logo=tailwindcss&logoColor=f59e0b)
 ![shadcn/ui](https://img.shields.io/badge/shadcn%2Fui-Graphite_Theme-141415?style=flat-square)
-![Guides](https://img.shields.io/badge/Guides-68-f59e0b?style=flat-square)
-![Questions](https://img.shields.io/badge/Active_Recall-530_Questions-f59e0b?style=flat-square)
+![Guides](https://img.shields.io/badge/Guides-76-f59e0b?style=flat-square)
+![Questions](https://img.shields.io/badge/Active_Recall-610_Questions-f59e0b?style=flat-square)
 
 ---
 
 ## Highlights
 
-- **68 Complete Study Guides** — 6 encyclopedic Master Guides, 57 Java 21/25+ topic guides, and a dedicated **Programming in C (GATE 2027)** subject.
-- **107 Inline SVG Diagrams** — Crisp, accessible, theme-adaptive architecture, memory, and algorithm diagrams embedded directly inside the notes.
-- **Interactive Self-Test & Flashcards** — 530 active-recall questions parsed directly from topic Knowledge Tests with reveal-and-grade workflows and saved scores.
+- **76 Complete Study Guides** — 6 encyclopedic Master Guides, 57 Java 21/25+ topic guides, **Programming in C (GATE 2027)**, and **Data Structures**.
+- **115 Inline SVG Diagrams** — Crisp, accessible, theme-adaptive architecture, memory, and data structure diagrams embedded directly inside the notes.
+- **Interactive Self-Test & Flashcards** — 610 active-recall questions parsed directly from topic Knowledge Tests with reveal-and-grade workflows and saved scores.
 - **30-Day Spaced Repetition Tracker** — Clickable `D0`, `D1`, `D3`, `D7`, `D15`, `D30` revision checkpoints and topic completion state persisted in `localStorage`.
 - **Subject / Skill Switcher** — Switch live between **Java 27** (full curriculum), **DSA in Java**, **Backend Engineering**, and **OOP & Design**.
 - **Inline Instant Search** — Anchored dropdown search across titles, sections, and guide text right inside the navbar.
@@ -38,6 +38,7 @@
 | **Part 7: Utilities & Networking** | Cryptography, `java.time`, `HttpClient` & Sockets, Regular Expressions | 4 |
 | **Part 8: Functional Programming** | High-Order Functions, Functional Interfaces, Functional Composition, Stream API | 4 |
 | **Programming in C (GATE 2027)** | C Basics & Operators, Recursion & Storage Classes, Pointers & Dynamic Memory, Arrays/Strings, Structs/Unions/File I/O | 5 |
+| **Data Structures** | Arrays & Matrices, Linked Lists, Stacks, Queues & Deques, Trees, BST & AVL, Binary Heaps, Graphs & DSU | 8 |
 
 ---
 
