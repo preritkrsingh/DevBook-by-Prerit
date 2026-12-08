@@ -19,6 +19,12 @@ export const SUBJECTS = [
     ],
   },
   {
+    id: 'java-new',
+    name: 'Java New',
+    subtitle: 'Cognitive Note-Architect rebuild (Java 27 + Ecosystem)',
+    sectionIds: ['22_Java_New'],
+  },
+  {
     id: 'programming-in-c',
     name: 'Programming in C',
     subtitle: 'Pointers, recursion, arrays & structs',
