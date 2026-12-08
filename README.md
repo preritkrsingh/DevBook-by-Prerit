@@ -1,22 +1,22 @@
 # DevBook by Prerit
 
 > **Engineering notes built for recall, not skimming.**  
-> A focused React + Vite study workspace for Java, Spring Boot, C, and Data Structures & Algorithms, pairing structured technical notes with 1,030 interactive self-test questions, 157 inline SVG diagrams, and a clean reading experience.
+> A focused React + Vite study workspace for Java, Spring Boot, C, and Data Structures & Algorithms, pairing structured technical notes with 1,040 interactive self-test questions, 167 inline SVG diagrams, and a clean reading experience.
 
 ![React](https://img.shields.io/badge/React-19-141415?style=flat-square&logo=react&logoColor=f59e0b)
 ![Vite](https://img.shields.io/badge/Vite-8-141415?style=flat-square&logo=vite&logoColor=f59e0b)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-141415?style=flat-square&logo=tailwindcss&logoColor=f59e0b)
 ![shadcn/ui](https://img.shields.io/badge/shadcn%2Fui-Graphite_Theme-141415?style=flat-square)
-![Topics](https://img.shields.io/badge/Topics-118-f59e0b?style=flat-square)
-![Questions](https://img.shields.io/badge/Active_Recall-1030_Questions-f59e0b?style=flat-square)
+![Topics](https://img.shields.io/badge/Topics-119-f59e0b?style=flat-square)
+![Questions](https://img.shields.io/badge/Active_Recall-1040_Questions-f59e0b?style=flat-square)
 
 ---
 
 ## Highlights
 
-- **118 Complete Topics** — 6 Core References, 57 Java 21/25+ topics, **29 Spring Boot topics**, **Programming in C**, and **21 Data Structures & Algorithms topics** (including **Pattern Recognition & 22-Pattern Mind Map**).
-- **157 Inline SVG Diagrams** — Crisp, accessible, theme-adaptive architecture, memory, and algorithm diagrams embedded directly inside the notes.
-- **Interactive Self-Test & Flashcards** — 1,030 active-recall questions with reveal-and-grade workflows and saved scores.
+- **119 Complete Topics** — 6 Core References, 57 Java 21/25+ topics, **29 Spring Boot topics**, **Programming in C**, and **22 Data Structures & Algorithms topics** (including **Pattern Recognition, 22-Pattern Mind Map & Data Structure Selector**).
+- **167 Inline SVG Diagrams** — Crisp, accessible, theme-adaptive architecture, memory, and algorithm diagrams embedded directly inside the notes.
+- **Interactive Self-Test & Flashcards** — 1,040 active-recall questions with reveal-and-grade workflows and saved scores.
 - **Floating Table of Contents** — Clean `Contents` floating button for quick section jumping while reading.
 - **30-Day Spaced Repetition Tracker** — Clickable `D0`, `D1`, `D3`, `D7`, `D15`, `D30` revision checkpoints and topic completion state persisted in `localStorage`.
 - **Subject / Skill Switcher** — Switch live between **Java 27** (full curriculum), **DSA in Java**, **Backend Engineering**, and **OOP & Design**.
@@ -39,7 +39,7 @@
 | **Part 7: Utilities & Networking** | Cryptography, `java.time`, `HttpClient` & Sockets, Regular Expressions | 4 |
 | **Part 8: Functional Programming** | High-Order Functions, Functional Interfaces, Functional Composition, Stream API | 4 |
 | **Programming in C** | C Basics & Operators, Recursion & Storage Classes, Pointers & Dynamic Memory, Arrays/Strings, Structs/Unions/File I/O | 5 |
-| **Data Structures & Algorithms (5 Sections)** | Core DS & Hash Tables, Complexity/Search/Sorting, Advanced Trees/Indexing/Graphs, Problem Solving Patterns & DP, **Pattern Recognition (22-Pattern Mind Map & Templates)** | 21 |
+| **Data Structures & Algorithms (5 Sections)** | Core DS & Hash Tables, Complexity/Search/Sorting, Advanced Trees/Indexing/Graphs, Problem Solving Patterns & DP, **Pattern Recognition (Mind Maps, DS Selector & Templates)** | 22 |
 | **Spring Boot (7 Sections)** | Spring Core/IoC/AOP, AutoConfiguration & Actuators, MVC/REST/Validation, Hibernate/JPA/Transactions, Security/JWT/OAuth2, Spring Cloud/Microservices, Testing & Production Blueprint | 29 |
 
 ---
