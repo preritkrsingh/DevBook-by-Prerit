@@ -875,9 +875,9 @@ export default function ApproachFinder({ onSelectGuide }) {
             </div>
           </div>
 
-          {/* Starter Code Block (#000000 matching MarkdownReader) */}
-          <div className="overflow-hidden rounded-[10px] border border-[var(--border)] bg-[#000000]">
-            <div className="flex items-center justify-between border-b border-white/10 px-4 py-2 text-[12px]">
+          {/* Starter Code Block */}
+          <div className="overflow-hidden rounded-[10px] border border-[var(--border)] bg-[#111215]">
+            <div className="flex items-center justify-between border-b border-white/10 bg-[#18191d] px-4 py-2 text-[12px]">
               <span className="font-mono text-zinc-400">java · starter template</span>
               <button
                 type="button"

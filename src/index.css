@@ -206,9 +206,9 @@
   font-weight: 400;
 }
 
-/* Force pure black background on fenced code blocks */
+/* Clean dark editor background on fenced code blocks */
 .hljs {
-  background: #000000 !important;
+  background: #111215 !important;
   padding: 0 !important;
 }
 

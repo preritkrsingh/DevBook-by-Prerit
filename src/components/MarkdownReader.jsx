@@ -62,8 +62,8 @@ function CodeBlock({ className, children }) {
   };
 
   return (
-    <div className="my-4 overflow-hidden rounded-[12px] border border-[var(--border)] bg-[#000000] text-[#ededed]">
-      <div className="flex h-9 items-center justify-between border-b border-[rgba(237,237,237,0.08)] bg-[#0a0a0a] px-4">
+    <div className="my-4 overflow-hidden rounded-[12px] border border-[var(--border)] bg-[#111215] text-[#ededed]">
+      <div className="flex h-9 items-center justify-between border-b border-[rgba(237,237,237,0.08)] bg-[#18191d] px-4">
         <span className="font-mono text-[12px] text-[#85858b]">
           {lang || 'text'}
         </span>
@@ -85,7 +85,7 @@ function CodeBlock({ className, children }) {
           )}
         </button>
       </div>
-      <pre className="overflow-x-auto bg-[#000000] p-4 text-[13px] leading-relaxed">
+      <pre className="overflow-x-auto bg-[#111215] p-4 text-[13px] leading-relaxed">
         {highlighted ? (
           <code
             className={`hljs language-${lang}`}
