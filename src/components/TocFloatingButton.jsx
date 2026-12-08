@@ -32,8 +32,8 @@ export default function TocFloatingButton({ headings }) {
   return (
     <div ref={ref} className="fixed right-5 bottom-5 z-40">
       {open && (
-        <div className="mb-2.5 w-72 max-w-[calc(100vw-2.5rem)] overflow-hidden rounded-[12px] border-[1.5px] border-[var(--ink-border)] bg-[var(--card)] shadow-[var(--shadow-card)]">
-          <div className="flex h-10 items-center justify-between border-b border-[var(--border)] bg-[var(--muted)]/50 px-3.5">
+        <div className="mb-2.5 w-72 max-w-[calc(100vw-2.5rem)] overflow-hidden sketch-radius border-2 border-[var(--ink-border)] bg-[var(--card)] shadow-[4px_4px_0px_0px_var(--ink-shadow)]">
+          <div className="flex h-10 items-center justify-between border-b-2 border-[var(--ink-border)] bg-[var(--muted)]/50 px-3.5">
             <span className="font-serif-editorial text-[13px] font-semibold text-[var(--foreground)]">
               Contents
             </span>
@@ -66,7 +66,7 @@ export default function TocFloatingButton({ headings }) {
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-label="Table of contents"
-        className="inline-flex h-10 items-center gap-2 rounded-[10px] border-[1.5px] border-[var(--ink-border)] bg-[var(--card)] px-3.5 text-[13px] font-medium text-[var(--foreground)] shadow-[var(--shadow-btn)] transition-colors duration-150 hover:bg-[var(--muted)] cursor-pointer"
+        className="inline-flex h-10 items-center gap-2 sketch-radius-sm border-2 border-[var(--ink-border)] bg-[var(--card)] px-3.5 text-[13px] font-medium text-[var(--foreground)] shadow-[3px_3px_0px_0px_var(--ink-shadow)] transition-all duration-150 hover:-translate-x-[1px] hover:-translate-y-[1px] hover:bg-[var(--muted)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none cursor-pointer"
       >
         <List size={16} strokeWidth={1.5} className="text-[var(--accent)]" />
         <span>Contents</span>
