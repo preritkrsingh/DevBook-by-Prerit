@@ -5,7 +5,7 @@ export function Progress({ value = 0, className }) {
   return (
     <div
       className={cn(
-        'h-2 w-full overflow-hidden sketch-radius-sm border-[1.5px] border-[var(--ink-border)] bg-[var(--muted)]',
+        'h-1.5 w-full overflow-hidden rounded-[6px] border border-[var(--border)] bg-[var(--muted)]',
         className
       )}
     >

@@ -681,13 +681,13 @@ export default function ApproachFinder({ onSelectGuide }) {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="border-b-2 border-dashed border-[var(--ink-border)]/35 pb-5">
+      <div className="border-b border-[var(--border)] pb-5">
         <div className="flex flex-wrap items-center gap-2 font-mono text-[12px] text-[var(--subtle-foreground)]">
-          <span>INTERACTIVE TOOL</span>
+          <span>Interactive tool</span>
           <span>/</span>
-          <span className="font-semibold text-[var(--foreground)]">Problem-to-Approach Selector</span>
+          <span className="font-medium text-[var(--foreground)]">Problem-to-Approach Selector</span>
         </div>
-        <h1 className="font-serif-editorial mt-2 text-[28px] font-bold tracking-[-0.02em] text-[var(--foreground)] sm:text-[32px]">
+        <h1 className="font-serif-editorial mt-2 text-[28px] font-semibold tracking-[-0.02em] text-[var(--foreground)] sm:text-[32px]">
           Data Structure &amp; Approach Finder
         </h1>
         <p className="mt-1.5 max-w-2xl text-[14px] text-[var(--muted-foreground)]">
@@ -709,7 +709,7 @@ export default function ApproachFinder({ onSelectGuide }) {
               value={clueQuery}
               onChange={(e) => setClueQuery(e.target.value)}
               placeholder='Type problem clue (e.g. "longest substring without duplicate", "subarray sum k", "top k")...'
-              className="h-10 w-full sketch-radius-sm border-2 border-[var(--ink-border)] bg-[var(--background)] pl-9 pr-3 text-[13px] text-[var(--foreground)] placeholder:text-[var(--subtle-foreground)] focus:bg-[var(--card)] focus:outline-none focus:ring-2 focus:ring-[var(--ring)]"
+              className="h-10 w-full rounded-[8px] border-[1.5px] border-[var(--ink-border)] bg-[var(--background)] pl-9 pr-3 text-[13px] text-[var(--foreground)] placeholder:text-[var(--subtle-foreground)] focus:bg-[var(--card)] focus:outline-none focus:ring-2 focus:ring-[var(--ring)]"
             />
           </div>
           {clueQuery && (
@@ -733,7 +733,7 @@ export default function ApproachFinder({ onSelectGuide }) {
               key={c.label}
               type="button"
               onClick={() => handleQuickClue(c.query)}
-              className="sketch-radius-sm border-[1.5px] border-[var(--ink-border)] bg-[var(--background)] px-2.5 py-1 font-mono text-[11.5px] text-[var(--foreground)] shadow-[2px_2px_0px_0px_var(--ink-shadow)] transition-all hover:bg-[var(--accent-soft)] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none cursor-pointer"
+              className="rounded-[6px] border border-[var(--border)] bg-[var(--background)] px-2.5 py-1 font-mono text-[11.5px] text-[var(--foreground)] transition-colors hover:bg-[var(--accent-soft)] cursor-pointer"
             >
               {c.label}
             </button>
@@ -758,10 +758,10 @@ export default function ApproachFinder({ onSelectGuide }) {
                   key={t.id}
                   type="button"
                   onClick={() => handleSelectInput(t.id)}
-                  className={`flex items-center justify-between sketch-radius-sm border-2 px-3 py-2 text-left text-[13px] transition-all cursor-pointer ${
+                  className={`flex items-center justify-between rounded-[8px] border-[1.5px] px-3 py-2 text-left text-[13px] transition-colors cursor-pointer ${
                     active
-                      ? 'border-[var(--ink-border)] bg-[var(--accent-soft)] font-semibold text-[var(--foreground)] shadow-[2px_2px_0px_0px_var(--ink-shadow)]'
-                      : 'border-[var(--ink-border)]/40 bg-[var(--background)] text-[var(--muted-foreground)] hover:border-[var(--ink-border)] hover:bg-[var(--muted)] hover:text-[var(--foreground)]'
+                      ? 'border-[var(--ink-border)] bg-[var(--accent-soft)] font-medium text-[var(--foreground)] shadow-[var(--shadow-btn)]'
+                      : 'border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)]'
                   }`}
                 >
                   <span>{t.label}</span>
@@ -792,10 +792,10 @@ export default function ApproachFinder({ onSelectGuide }) {
                   key={r.id}
                   type="button"
                   onClick={() => setSelectedRuleId(r.id)}
-                  className={`sketch-radius-sm border-2 p-3 text-left transition-all cursor-pointer ${
+                  className={`rounded-[8px] border-[1.5px] p-3 text-left transition-colors cursor-pointer ${
                     isSelected
-                      ? 'border-[var(--ink-border)] bg-[var(--accent-soft)] shadow-[3px_3px_0px_0px_var(--ink-shadow)]'
-                      : 'border-[var(--ink-border)]/40 bg-[var(--background)] hover:border-[var(--ink-border)] hover:bg-[var(--muted)]'
+                      ? 'border-[var(--ink-border)] bg-[var(--accent-soft)] shadow-[var(--shadow-btn)]'
+                      : 'border-[var(--border)] bg-[var(--background)] hover:bg-[var(--muted)]'
                   }`}
                 >
                   <div className="text-[13px] font-medium text-[var(--foreground)]">

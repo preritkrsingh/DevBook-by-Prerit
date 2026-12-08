@@ -4,51 +4,55 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Hand-Drawn Pen-and-Ink Indie Editorial Theme (Warm Paper + Black Ink + Amber Pop) */
+/* Editorial Paper & Ink (Light) + Quiet Graphite (Dark) */
 :root {
   --background: #FAF8F5;
-  --foreground: #111110;
+  --foreground: #18181B;
   --card: #FFFFFF;
-  --card-foreground: #111110;
+  --card-foreground: #18181B;
   --muted: #F2EFE9;
-  --muted-foreground: #44403C;
-  --subtle-foreground: #78716C;
-  --border: #1C1917;
-  --ink-border: #111110;
-  --ink-shadow: #111110;
-  --primary: #111110;
+  --muted-foreground: #52525B;
+  --subtle-foreground: #71717A;
+  --border: rgba(24, 24, 27, 0.14);
+  --ink-border: #18181B;
+  --ink-shadow: rgba(24, 24, 27, 0.9);
+  --primary: #18181B;
   --primary-foreground: #FAF8F5;
-  --accent: #F59E0B;
-  --accent-soft: rgba(245, 158, 11, 0.18);
+  --accent: #B45309;
+  --accent-soft: rgba(245, 158, 11, 0.14);
   --positive: #15803D;
   --positive-soft: rgba(21, 128, 61, 0.12);
   --negative: #B91C1C;
   --negative-soft: rgba(185, 28, 28, 0.12);
-  --ring: rgba(245, 158, 11, 0.55);
-  --dot-color: rgba(17, 17, 16, 0.085);
+  --ring: rgba(180, 83, 9, 0.45);
+  --dot-color: rgba(24, 24, 27, 0.06);
+  --shadow-card: 3px 3px 0px 0px var(--ink-shadow);
+  --shadow-btn: 2px 2px 0px 0px var(--ink-shadow);
 }
 
 .dark {
-  --background: #141311;
-  --foreground: #F5F0E6;
-  --card: #1C1B18;
-  --card-foreground: #F5F0E6;
-  --muted: #262420;
-  --muted-foreground: #C7C0B3;
-  --subtle-foreground: #9C9487;
-  --border: #E5DEC9;
-  --ink-border: #E5DEC9;
-  --ink-shadow: #000000;
-  --primary: #F5F0E6;
-  --primary-foreground: #141311;
+  --background: #141415;
+  --foreground: #EDEDEC;
+  --card: #1B1B1D;
+  --card-foreground: #EDEDEC;
+  --muted: #242427;
+  --muted-foreground: #A1A1AA;
+  --subtle-foreground: #71717A;
+  --border: rgba(237, 237, 236, 0.10);
+  --ink-border: rgba(237, 237, 236, 0.16);
+  --ink-shadow: transparent;
+  --primary: #EDEDEC;
+  --primary-foreground: #141415;
   --accent: #F59E0B;
-  --accent-soft: rgba(245, 158, 11, 0.18);
+  --accent-soft: rgba(245, 158, 11, 0.14);
   --positive: #4ADE80;
-  --positive-soft: rgba(74, 222, 128, 0.14);
+  --positive-soft: rgba(74, 222, 128, 0.12);
   --negative: #F87171;
-  --negative-soft: rgba(248, 113, 113, 0.14);
-  --ring: rgba(245, 158, 11, 0.5);
-  --dot-color: rgba(245, 240, 230, 0.06);
+  --negative-soft: rgba(248, 113, 113, 0.12);
+  --ring: rgba(245, 158, 11, 0.45);
+  --dot-color: transparent;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-btn: none;
 }
 
 @layer base {
@@ -59,30 +63,21 @@
   }
 
   body {
-    font-family: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
     background-color: var(--background);
     background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
     background-size: 20px 20px;
     color: var(--foreground);
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
   }
 
   h1, h2, h3, .font-serif-editorial {
-    font-family: "Fraunces", Georgia, Cambria, "Times New Roman", serif;
+    font-family: "Newsreader", Georgia, Cambria, "Times New Roman", serif;
   }
 
   code, pre, .font-mono {
     font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   }
-}
-
-/* Organic slightly asymmetric hand-drawn border radii */
-.sketch-radius {
-  border-radius: 10px 14px 12px 11px / 12px 10px 14px 11px;
-}
-
-.sketch-radius-sm {
-  border-radius: 7px 10px 8px 9px / 9px 7px 10px 8px;
 }
 
 .tabular-nums {
@@ -91,33 +86,33 @@
 
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(120, 113, 108, 0.35);
+  background: rgba(120, 120, 128, 0.3);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(120, 113, 108, 0.55);
+  background: rgba(120, 120, 128, 0.5);
 }
 
-/* Prose Reader Typography (Hand-inked editorial feel) */
+/* Prose Reader Typography (Optimized for Long-Form Reading) */
 .prose-docs {
   line-height: 1.75;
-  font-size: 0.96rem;
+  font-size: 1rem;
   color: var(--foreground);
   overflow-wrap: break-word;
   word-wrap: break-word;
 }
 
 .prose-docs h1 {
-  font-family: "Fraunces", Georgia, serif;
-  font-size: 2rem;
-  font-weight: 700;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 2.125rem;
+  font-weight: 600;
   letter-spacing: -0.02em;
   margin-bottom: 1rem;
   line-height: 1.18;
@@ -125,22 +120,22 @@
 }
 
 .prose-docs h2 {
-  font-family: "Fraunces", Georgia, serif;
-  font-size: 1.38rem;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 1.5rem;
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
   margin-top: 2.25rem;
-  margin-bottom: 0.85rem;
+  margin-bottom: 0.75rem;
   padding-bottom: 0.45rem;
-  border-bottom: 2px dashed var(--ink-border);
+  border-bottom: 1px solid var(--border);
   scroll-margin-top: 5rem;
   color: var(--foreground);
 }
 
 .prose-docs h3 {
-  font-family: "Fraunces", Georgia, serif;
-  font-size: 1.1rem;
-  font-weight: 600;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: 500;
   margin-top: 1.5rem;
   margin-bottom: 0.5rem;
   scroll-margin-top: 5rem;
@@ -172,16 +167,16 @@
 }
 
 .prose-docs li {
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.4rem;
 }
 
 .prose-docs blockquote {
-  border: 2px solid var(--ink-border);
-  border-left: 5px solid var(--accent);
+  border: 1.5px solid var(--ink-border);
+  border-left: 4px solid var(--accent);
   background: var(--card);
-  padding: 0.8rem 1rem;
-  border-radius: 8px 12px 10px 9px / 10px 8px 12px 9px;
-  box-shadow: 3px 3px 0px 0px var(--ink-shadow);
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  box-shadow: var(--shadow-btn);
   margin: 1.25rem 0;
 }
 
@@ -193,14 +188,14 @@
   width: 100%;
   border-collapse: collapse;
   margin: 1.25rem 0;
-  font-size: 0.875rem;
+  font-size: 0.9rem;
   display: block;
   overflow-x: auto;
 }
 
 .prose-docs th, .prose-docs td {
-  border: 1.5px solid var(--ink-border);
-  padding: 0.55rem 0.85rem;
+  border: 1px solid var(--border);
+  padding: 0.6rem 0.85rem;
   text-align: left;
 }
 
@@ -217,10 +212,10 @@
 .prose-docs :not(pre) > code {
   background: var(--muted);
   color: var(--foreground);
-  border: 1.5px solid var(--ink-border);
-  padding: 0.1rem 0.38rem;
+  border: 1px solid var(--border);
+  padding: 0.12rem 0.38rem;
   border-radius: 5px;
-  font-size: 0.84em;
+  font-size: 0.85em;
   font-weight: 500;
 }
 
@@ -235,10 +230,10 @@
   margin: 1.5rem 0;
   padding: 0.85rem;
   max-width: 100%;
-  border-radius: 10px 14px 12px 11px / 12px 10px 14px 11px;
-  border: 2px solid var(--ink-border);
+  border-radius: 12px;
+  border: 1.5px solid var(--ink-border);
   background: var(--card);
-  box-shadow: 4px 4px 0px 0px var(--ink-shadow);
+  box-shadow: var(--shadow-card);
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
 }
@@ -250,30 +245,29 @@
 }
 
 .prose-docs details {
-  border: 2px solid var(--ink-border);
+  border: 1.5px solid var(--ink-border);
   background: var(--card);
-  border-radius: 10px 14px 12px 11px / 12px 10px 14px 11px;
-  box-shadow: 3px 3px 0px 0px var(--ink-shadow);
+  border-radius: 12px;
+  box-shadow: var(--shadow-btn);
   padding: 0.85rem 1.1rem;
   margin: 1.25rem 0;
 }
 
 .prose-docs summary {
   cursor: pointer;
-  font-weight: 600;
-  color: var(--foreground);
+  font-weight: 500;
+  color: var(--accent);
   user-select: none;
 }
 
 .prose-docs details[open] summary {
   margin-bottom: 0.75rem;
   padding-bottom: 0.5rem;
-  border-bottom: 1.5px dashed var(--ink-border);
+  border-bottom: 1px solid var(--border);
 }
 
 .prose-docs hr {
   border: none;
-  border-top: 2px dashed var(--ink-border);
-  opacity: 0.35;
+  border-top: 1px solid var(--border);
   margin: 2rem 0;
 }
