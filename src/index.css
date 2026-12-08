@@ -318,6 +318,10 @@
   height: auto;
 }
 
+.diagram-frame svg > rect[x="0"][y="0"] {
+  stroke: none !important;
+}
+
 .prose-docs details {
   border: 1.5px solid var(--ink);
   background: var(--card);
