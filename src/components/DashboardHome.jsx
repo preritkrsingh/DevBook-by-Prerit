@@ -1,4 +1,4 @@
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Compass } from 'lucide-react';
 import { Card } from './ui/card';
 import { Badge } from './ui/badge';
 import { Progress } from './ui/progress';
@@ -78,7 +78,7 @@ export default function DashboardHome({
       {/* Asymmetric Main Workbench */}
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Curriculum Ledger */}
-        <Card className={`${coreRefs.length > 0 ? 'lg:col-span-8' : 'lg:col-span-12'} overflow-hidden`}>
+        <Card className="lg:col-span-8 overflow-hidden">
           <div className="flex items-center justify-between border-b border-[var(--border)] px-5 py-3.5">
             <h2 className="text-[14px] font-medium text-[var(--foreground)]">
               Curriculum ledger
@@ -121,9 +121,31 @@ export default function DashboardHome({
           </div>
         </Card>
 
-        {/* Core References Column */}
-        {coreRefs.length > 0 && (
-          <div className="space-y-4 lg:col-span-4">
+        {/* Core References & Tools Column */}
+        <div className="space-y-4 lg:col-span-4">
+          <Card className="overflow-hidden border-[var(--accent)]/40">
+            <button
+              type="button"
+              onClick={() => onSelectGuide('__approach_finder__')}
+              className="flex w-full items-center justify-between gap-3 px-5 py-4 text-left transition-colors duration-150 hover:bg-[var(--muted)] cursor-pointer"
+            >
+              <div className="min-w-0">
+                <div className="flex items-center gap-2">
+                  <Compass size={15} strokeWidth={1.75} className="shrink-0 text-[var(--accent)]" />
+                  <span className="text-[14px] font-medium text-[var(--foreground)]">
+                    Approach Finder
+                  </span>
+                  <Badge variant="accent">Tool</Badge>
+                </div>
+                <p className="mt-1 text-[12px] text-[var(--muted-foreground)]">
+                  Pick problem DS &amp; goal to get the exact approach, complexity &amp; Java template.
+                </p>
+              </div>
+              <ArrowRight size={16} strokeWidth={1.5} className="shrink-0 text-[var(--accent)]" />
+            </button>
+          </Card>
+
+          {coreRefs.length > 0 && (
             <Card className="overflow-hidden">
               <div className="border-b border-[var(--border)] px-5 py-3.5">
                 <h2 className="text-[14px] font-medium text-[var(--foreground)]">
@@ -151,8 +173,8 @@ export default function DashboardHome({
                 ))}
               </div>
             </Card>
-          </div>
-        )}
+          )}
+        </div>
       </div>
     </div>
   );

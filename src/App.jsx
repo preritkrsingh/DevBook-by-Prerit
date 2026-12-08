@@ -9,6 +9,7 @@ import TrackerBar from './components/TrackerBar';
 import DashboardHome from './components/DashboardHome';
 import LandingPage from './components/LandingPage';
 import TocFloatingButton from './components/TocFloatingButton';
+import ApproachFinder from './components/ApproachFinder';
 import { Button } from './components/ui/button';
 import {
   Sun,
@@ -25,6 +26,7 @@ import {
   ArrowRight,
   PanelLeftClose,
   PanelLeftOpen,
+  Compass,
 } from 'lucide-react';
 
 export default function App() {
@@ -244,9 +246,22 @@ export default function App() {
 
             <button
               type="button"
+              onClick={() => selectGuide('__approach_finder__')}
+              className={`hidden h-8 items-center gap-1.5 rounded-[8px] px-2.5 text-[13px] transition-colors duration-150 sm:inline-flex cursor-pointer ${
+                view === 'workspace' && selectedId === '__approach_finder__'
+                  ? 'bg-[var(--muted)] font-medium text-[var(--foreground)]'
+                  : 'text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)]'
+              }`}
+            >
+              <Compass size={14} strokeWidth={1.5} className="text-[var(--accent)]" />
+              Approach Finder
+            </button>
+
+            <button
+              type="button"
               onClick={() => selectGuide(null)}
               className={`hidden h-8 items-center gap-1.5 rounded-[8px] px-2.5 text-[13px] transition-colors duration-150 sm:inline-flex cursor-pointer ${
-                view === 'workspace' && !currentGuide
+                view === 'workspace' && !currentGuide && selectedId !== '__approach_finder__'
                   ? 'bg-[var(--muted)] font-medium text-[var(--foreground)]'
                   : 'text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)]'
               }`}
@@ -303,8 +318,8 @@ export default function App() {
                   : 'lg:hidden'
               } shrink-0 border-r border-[var(--border)] bg-[var(--background)] px-3 py-4 overflow-y-auto`}
             >
-              {/* Mobile Overview Link */}
-              <div className="mb-3 sm:hidden">
+              {/* Mobile Overview & Approach Finder Links */}
+              <div className="mb-3 space-y-1 sm:hidden">
                 <button
                   type="button"
                   onClick={() => selectGuide(null)}
@@ -312,6 +327,14 @@ export default function App() {
                 >
                   <Home size={15} strokeWidth={1.5} />
                   <span>Overview</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => selectGuide('__approach_finder__')}
+                  className="flex h-8 w-full items-center gap-2 rounded-[8px] px-2 text-[13px] font-medium text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)] cursor-pointer"
+                >
+                  <Compass size={15} strokeWidth={1.5} className="text-[var(--accent)]" />
+                  <span>Approach Finder</span>
                 </button>
               </div>
 
@@ -458,7 +481,9 @@ export default function App() {
             {/* Center Reading / Workspace Area */}
             <main className="min-w-0 flex-1 px-4 py-6 sm:px-8 lg:px-10">
               <div className="mx-auto max-w-4xl">
-                {!currentGuide ? (
+                {selectedId === '__approach_finder__' ? (
+                  <ApproachFinder onSelectGuide={selectGuide} />
+                ) : !currentGuide ? (
                   <DashboardHome
                     subject={activeSubject}
                     sections={sections}
