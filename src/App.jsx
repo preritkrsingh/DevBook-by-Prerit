@@ -504,7 +504,11 @@ export default function App() {
 
             {/* Center Reading / Workspace Area */}
             <main className="min-w-0 flex-1 px-4 py-6 sm:px-8 lg:px-10">
-              <div className="mx-auto max-w-4xl">
+              <div
+                className={`mx-auto transition-[max-width] duration-200 ${
+                  sidebarOpen ? 'max-w-4xl' : 'max-w-6xl prose-expanded'
+                }`}
+              >
                 {selectedId === '__approach_finder__' ? (
                   <ApproachFinder onSelectGuide={selectGuide} />
                 ) : !currentGuide ? (

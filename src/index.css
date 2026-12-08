@@ -143,6 +143,10 @@
   word-wrap: break-word;
 }
 
+.prose-expanded .prose-docs {
+  max-width: 100%;
+}
+
 .prose-docs h1 {
   font-family: "Space Grotesk", "Inter", sans-serif;
   font-size: 2rem;
