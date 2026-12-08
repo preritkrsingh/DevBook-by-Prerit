@@ -4,46 +4,51 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* shadcn/ui Two-Theme System: Light & Dark (Graphite Ramp + Warm Amber Accent) */
+/* Hand-Drawn Pen-and-Ink Indie Editorial Theme (Warm Paper + Black Ink + Amber Pop) */
 :root {
-  --background: #fafafa;
-  --foreground: #171717;
-  --card: #ffffff;
-  --card-foreground: #171717;
-  --muted: #f4f4f5;
-  --muted-foreground: #525252;
-  --subtle-foreground: #737373;
-  --border: rgba(23, 23, 23, 0.09);
-  --primary: #171717;
-  --primary-foreground: #fafafa;
-  --accent: #b45309;
-  --accent-soft: rgba(180, 83, 9, 0.1);
-  --positive: #16a34a;
-  --positive-soft: rgba(22, 163, 74, 0.1);
-  --negative: #dc2626;
-  --negative-soft: rgba(220, 38, 38, 0.1);
-  --ring: rgba(180, 83, 9, 0.45);
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --background: #FAF8F5;
+  --foreground: #111110;
+  --card: #FFFFFF;
+  --card-foreground: #111110;
+  --muted: #F2EFE9;
+  --muted-foreground: #44403C;
+  --subtle-foreground: #78716C;
+  --border: #1C1917;
+  --ink-border: #111110;
+  --ink-shadow: #111110;
+  --primary: #111110;
+  --primary-foreground: #FAF8F5;
+  --accent: #F59E0B;
+  --accent-soft: rgba(245, 158, 11, 0.18);
+  --positive: #15803D;
+  --positive-soft: rgba(21, 128, 61, 0.12);
+  --negative: #B91C1C;
+  --negative-soft: rgba(185, 28, 28, 0.12);
+  --ring: rgba(245, 158, 11, 0.55);
+  --dot-color: rgba(17, 17, 16, 0.085);
 }
 
 .dark {
-  --background: #0f0f10;
-  --foreground: #ededed;
-  --card: #161618;
-  --card-foreground: #ededed;
-  --muted: #1e1e21;
-  --muted-foreground: #a1a1a6;
-  --subtle-foreground: #85858b;
-  --border: rgba(237, 237, 237, 0.08);
-  --primary: #ededed;
-  --primary-foreground: #141415;
-  --accent: #f59e0b;
-  --accent-soft: rgba(245, 158, 11, 0.12);
-  --positive: #4cc38a;
-  --positive-soft: rgba(76, 195, 138, 0.12);
-  --negative: #e5484d;
-  --negative-soft: rgba(229, 72, 77, 0.12);
-  --ring: rgba(245, 158, 11, 0.45);
+  --background: #141311;
+  --foreground: #F5F0E6;
+  --card: #1C1B18;
+  --card-foreground: #F5F0E6;
+  --muted: #262420;
+  --muted-foreground: #C7C0B3;
+  --subtle-foreground: #9C9487;
+  --border: #E5DEC9;
+  --ink-border: #E5DEC9;
+  --ink-shadow: #000000;
+  --primary: #F5F0E6;
+  --primary-foreground: #141311;
+  --accent: #F59E0B;
+  --accent-soft: rgba(245, 158, 11, 0.18);
+  --positive: #4ADE80;
+  --positive-soft: rgba(74, 222, 128, 0.14);
+  --negative: #F87171;
+  --negative-soft: rgba(248, 113, 113, 0.14);
+  --ring: rgba(245, 158, 11, 0.5);
+  --dot-color: rgba(245, 240, 230, 0.06);
 }
 
 @layer base {
@@ -56,13 +61,28 @@
   body {
     font-family: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
     background-color: var(--background);
+    background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+    background-size: 20px 20px;
     color: var(--foreground);
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3, .font-serif-editorial {
+    font-family: "Fraunces", Georgia, Cambria, "Times New Roman", serif;
   }
 
   code, pre, .font-mono {
     font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   }
+}
+
+/* Organic slightly asymmetric hand-drawn border radii */
+.sketch-radius {
+  border-radius: 10px 14px 12px 11px / 12px 10px 14px 11px;
+}
+
+.sketch-radius-sm {
+  border-radius: 7px 10px 8px 9px / 9px 7px 10px 8px;
 }
 
 .tabular-nums {
@@ -71,53 +91,56 @@
 
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(133, 133, 139, 0.3);
+  background: rgba(120, 113, 108, 0.35);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(133, 133, 139, 0.5);
+  background: rgba(120, 113, 108, 0.55);
 }
 
-/* Prose Reader Typography (Weights 400-600, Calm Hairlines) */
+/* Prose Reader Typography (Hand-inked editorial feel) */
 .prose-docs {
   line-height: 1.75;
-  font-size: 0.95rem;
+  font-size: 0.96rem;
   color: var(--foreground);
   overflow-wrap: break-word;
   word-wrap: break-word;
 }
 
 .prose-docs h1 {
-  font-size: 1.875rem;
-  font-weight: 500;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 2rem;
+  font-weight: 700;
   letter-spacing: -0.02em;
   margin-bottom: 1rem;
-  line-height: 1.2;
+  line-height: 1.18;
   color: var(--foreground);
 }
 
 .prose-docs h2 {
-  font-size: 1.3rem;
-  font-weight: 500;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.38rem;
+  font-weight: 600;
   letter-spacing: -0.01em;
   margin-top: 2.25rem;
-  margin-bottom: 0.75rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 1px solid var(--border);
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 2px dashed var(--ink-border);
   scroll-margin-top: 5rem;
   color: var(--foreground);
 }
 
 .prose-docs h3 {
-  font-size: 1.05rem;
-  font-weight: 500;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.1rem;
+  font-weight: 600;
   margin-top: 1.5rem;
   margin-bottom: 0.5rem;
   scroll-margin-top: 5rem;
@@ -153,10 +176,12 @@
 }
 
 .prose-docs blockquote {
-  border-left: 2px solid var(--accent);
-  background: var(--muted);
-  padding: 0.75rem 1rem;
-  border-radius: 0 8px 8px 0;
+  border: 2px solid var(--ink-border);
+  border-left: 5px solid var(--accent);
+  background: var(--card);
+  padding: 0.8rem 1rem;
+  border-radius: 8px 12px 10px 9px / 10px 8px 12px 9px;
+  box-shadow: 3px 3px 0px 0px var(--ink-shadow);
   margin: 1.25rem 0;
 }
 
@@ -174,14 +199,14 @@
 }
 
 .prose-docs th, .prose-docs td {
-  border: 1px solid var(--border);
+  border: 1.5px solid var(--ink-border);
   padding: 0.55rem 0.85rem;
   text-align: left;
 }
 
 .prose-docs th {
   background: var(--muted);
-  font-weight: 500;
+  font-weight: 600;
   color: var(--foreground);
 }
 
@@ -192,11 +217,11 @@
 .prose-docs :not(pre) > code {
   background: var(--muted);
   color: var(--foreground);
-  border: 1px solid var(--border);
-  padding: 0.12rem 0.38rem;
-  border-radius: 4px;
+  border: 1.5px solid var(--ink-border);
+  padding: 0.1rem 0.38rem;
+  border-radius: 5px;
   font-size: 0.84em;
-  font-weight: 400;
+  font-weight: 500;
 }
 
 /* Force pure black background on fenced code blocks */
@@ -208,11 +233,12 @@
 /* Editorial diagram-design inline SVG container */
 .diagram-frame {
   margin: 1.5rem 0;
-  padding: 0.75rem;
+  padding: 0.85rem;
   max-width: 100%;
-  border-radius: 12px;
-  border: 1px solid var(--border);
+  border-radius: 10px 14px 12px 11px / 12px 10px 14px 11px;
+  border: 2px solid var(--ink-border);
   background: var(--card);
+  box-shadow: 4px 4px 0px 0px var(--ink-shadow);
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
 }
@@ -224,28 +250,30 @@
 }
 
 .prose-docs details {
-  border: 1px solid var(--border);
+  border: 2px solid var(--ink-border);
   background: var(--card);
-  border-radius: 12px;
+  border-radius: 10px 14px 12px 11px / 12px 10px 14px 11px;
+  box-shadow: 3px 3px 0px 0px var(--ink-shadow);
   padding: 0.85rem 1.1rem;
   margin: 1.25rem 0;
 }
 
 .prose-docs summary {
   cursor: pointer;
-  font-weight: 500;
-  color: var(--accent);
+  font-weight: 600;
+  color: var(--foreground);
   user-select: none;
 }
 
 .prose-docs details[open] summary {
   margin-bottom: 0.75rem;
   padding-bottom: 0.5rem;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1.5px dashed var(--ink-border);
 }
 
 .prose-docs hr {
   border: none;
-  border-top: 1px solid var(--border);
+  border-top: 2px dashed var(--ink-border);
+  opacity: 0.35;
   margin: 2rem 0;
 }
