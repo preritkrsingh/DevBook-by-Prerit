@@ -48,18 +48,6 @@ export const SUBJECTS = [
     sectionIds: ['24_DSA_GATE_DS', '24_DSA_GATE_Algo'],
   },
   {
-    id: 'data-structures',
-    name: 'Data Structures & Algorithms',
-    subtitle: 'Complexity, trees, graphs & problem patterns',
-    sectionIds: [
-      '10_Data_Structures',
-      '18_Complexity_Search_and_Sort',
-      '19_Advanced_Graphs_and_Trees',
-      '20_Problem_Solving_Techniques',
-      '21_DSA_Pattern_Recognition',
-    ],
-  },
-  {
     id: 'spring-boot',
     name: 'Spring Boot',
     subtitle: 'IoC, MVC, Data JPA, Security & Cloud',
