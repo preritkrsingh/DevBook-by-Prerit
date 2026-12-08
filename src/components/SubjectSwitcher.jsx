@@ -42,6 +42,12 @@ export const SUBJECTS = [
     sectionIds: ['23_C_GATE'],
   },
   {
+    id: 'dsa-gate',
+    name: 'DSA (GATE 2027)',
+    subtitle: 'GATE CSE Section 4 (DS) & Section 5 (Algorithms)',
+    sectionIds: ['24_DSA_GATE_DS', '24_DSA_GATE_Algo'],
+  },
+  {
     id: 'data-structures',
     name: 'Data Structures & Algorithms',
     subtitle: 'Complexity, trees, graphs & problem patterns',
