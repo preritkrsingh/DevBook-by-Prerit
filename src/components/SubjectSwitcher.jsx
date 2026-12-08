@@ -22,7 +22,10 @@ export const SUBJECTS = [
     id: 'java-new',
     name: 'Java New',
     subtitle: 'Cognitive Note-Architect rebuild (Java 27 + Ecosystem)',
-    sectionIds: ['22_Java_New'],
+    sectionIds: [
+      '22_Java_New',
+      '22_Java_New_01_Learn_the_Basics',
+    ],
   },
   {
     id: 'programming-in-c',
