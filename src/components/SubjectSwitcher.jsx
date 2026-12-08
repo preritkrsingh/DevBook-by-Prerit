@@ -21,11 +21,18 @@ export const SUBJECTS = [
   {
     id: 'java-new',
     name: 'Java New',
-    subtitle: 'Cognitive Note-Architect rebuild (Java 27 + Ecosystem)',
+    subtitle: 'Full Mastery Rebuild (Java 27 + Ecosystem)',
     sectionIds: [
       '22_Java_New',
       '22_Java_New_01_Learn_the_Basics',
       '22_Java_New_02_Basics_of_OOP',
+      '22_Java_New_03_More_about_OOP',
+      '22_Java_New_04_Core_and_Modern_Java',
+      '22_Java_New_05_Collections',
+      '22_Java_New_06_Concurrency',
+      '22_Java_New_07_Utilities_and_Networking',
+      '22_Java_New_08_Functional_Programming',
+      '22_Java_New_09_Java_Ecosystem',
     ],
   },
   {
