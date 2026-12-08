@@ -25,6 +25,7 @@ export const SUBJECTS = [
     sectionIds: [
       '22_Java_New',
       '22_Java_New_01_Learn_the_Basics',
+      '22_Java_New_02_Basics_of_OOP',
     ],
   },
   {
