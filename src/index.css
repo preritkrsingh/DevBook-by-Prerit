@@ -58,12 +58,14 @@
     scroll-behavior: smooth;
     background-color: var(--background);
     color: var(--foreground);
+    overflow-x: clip;
   }
 
   body {
     font-family: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
     background-color: var(--background);
     color: var(--foreground);
+    overflow-x: clip;
   }
 
   h1, h2, h3, .font-display {
@@ -258,6 +260,16 @@
   border-radius: 6px;
   font-size: 0.84em;
   font-weight: 500;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  padding: 0.25rem 0;
+  -webkit-overflow-scrolling: touch;
 }
 
 /* Theme-adaptive code block background & light-mode GitHub syntax tokens */
@@ -352,4 +364,37 @@
   border: none;
   border-top: 1px solid var(--divider);
   margin: 2rem 0;
+}
+
+@media (max-width: 639px) {
+  .prose-docs {
+    font-size: 0.975rem;
+    line-height: 1.72;
+  }
+
+  .prose-docs h1 {
+    font-size: 1.55rem;
+    line-height: 1.2;
+  }
+
+  .prose-docs h2 {
+    font-size: 1.25rem;
+    margin-top: 1.75rem;
+  }
+
+  .prose-docs h3 {
+    font-size: 1.04rem;
+    margin-top: 1.25rem;
+  }
+
+  .prose-docs th, .prose-docs td {
+    padding: 0.5rem 0.65rem;
+    font-size: 0.8125rem;
+  }
+
+  .diagram-frame {
+    margin: 1.15rem 0;
+    padding: 0.6rem;
+    border-radius: 14px;
+  }
 }

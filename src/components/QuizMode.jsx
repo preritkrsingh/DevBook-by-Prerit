@@ -114,7 +114,7 @@ export default function QuizMode({ guide, savedScore, onSaveScore }) {
                 setIndex(idx);
                 setRevealed(false);
               }}
-              className={`h-8 w-8 rounded-[6px] border font-mono text-[12px] tabular-nums transition-colors duration-150 cursor-pointer ${
+              className={`h-9 w-9 sm:h-8 sm:w-8 rounded-[6px] border font-mono text-[12px] tabular-nums transition-colors duration-150 cursor-pointer ${
                 idx === index
                   ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)] font-medium'
                   : st === 'correct'
@@ -150,7 +150,7 @@ export default function QuizMode({ guide, savedScore, onSaveScore }) {
       )}
 
       {/* Active Question Card */}
-      <Card className="p-6">
+      <Card className="p-4 sm:p-6">
         <div className="mb-4 flex items-center justify-between">
           <span className="font-mono text-[12px] tabular-nums text-[var(--subtle-foreground)]">
             {mode === 'flashcard' ? 'Flashcard' : 'Question'} {index + 1} of {items.length}

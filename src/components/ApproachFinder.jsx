@@ -748,7 +748,7 @@ export default function ApproachFinder({ onSelectGuide }) {
               1. Input Data Structure
             </span>
           </div>
-          <div className="grid grid-cols-2 gap-2 lg:grid-cols-1">
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-1">
             {INPUT_TYPES.map((t) => {
               const active = !clueQuery && selectedInput === t.id;
               return (
@@ -832,7 +832,7 @@ export default function ApproachFinder({ onSelectGuide }) {
           </div>
         </div>
 
-        <div className="space-y-5 p-5">
+        <div className="space-y-5 p-4 sm:p-5">
           {/* Best Data Structures */}
           <div>
             <div className="flex items-center gap-1.5 text-[12px] font-medium text-[var(--subtle-foreground)]">
@@ -898,10 +898,11 @@ export default function ApproachFinder({ onSelectGuide }) {
             </div>
             <Button
               size="sm"
+              className="h-auto min-h-9 max-w-full py-1.5 text-left whitespace-normal"
               onClick={() => onSelectGuide(activeRule.guideId)}
             >
-              Open "{activeRule.guideTitle}"
-              <ArrowRight size={14} strokeWidth={1.5} />
+              <span>Open "{activeRule.guideTitle}"</span>
+              <ArrowRight size={14} strokeWidth={1.5} className="shrink-0" />
             </Button>
           </div>
         </div>

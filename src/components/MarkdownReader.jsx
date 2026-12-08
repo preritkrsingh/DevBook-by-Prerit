@@ -85,7 +85,7 @@ function CodeBlock({ className, children }) {
           )}
         </button>
       </div>
-      <pre className="overflow-x-auto bg-[var(--card)] p-4 text-[13px] leading-relaxed">
+      <pre className="overflow-x-auto bg-[var(--card)] p-3 text-[12px] leading-relaxed sm:p-4 sm:text-[13px]">
         {highlighted ? (
           <code
             className={`hljs language-${lang}`}

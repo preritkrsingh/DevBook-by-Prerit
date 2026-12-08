@@ -84,16 +84,16 @@ export default function SubjectSwitcher({ activeSubjectId, onSelectSubject }) {
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="inline-flex h-9 items-center gap-1.5 tactile-pill bg-[var(--card)] px-3.5 text-[13px] font-medium text-[var(--foreground)] cursor-pointer"
+        className="inline-flex h-9 items-center gap-1.5 tactile-pill bg-[var(--card)] px-2.5 sm:px-3.5 text-[12.5px] sm:text-[13px] font-medium text-[var(--foreground)] cursor-pointer"
         aria-expanded={open}
         aria-label="Switch subject"
       >
-        <span className="max-w-[110px] sm:max-w-[160px] truncate">{active.name}</span>
+        <span className="max-w-[96px] sm:max-w-[160px] truncate">{active.name}</span>
         <ChevronDown size={14} strokeWidth={1.5} className="shrink-0 text-[var(--subtle-foreground)]" />
       </button>
 
       {open && (
-        <div className="absolute left-0 top-11 z-50 w-64 overflow-hidden rounded-[18px] border-[1.5px] border-[var(--ink)] bg-[var(--card)] p-2 shadow-[3px_4px_0px_var(--ink-shadow)]">
+        <div className="absolute left-0 top-11 z-50 w-64 max-w-[calc(100vw-2rem)] overflow-hidden rounded-[18px] border-[1.5px] border-[var(--ink)] bg-[var(--card)] p-2 shadow-[3px_4px_0px_var(--ink-shadow)]">
           <div className="px-2.5 py-1.5 text-[11px] font-medium text-[var(--subtle-foreground)]">
             Subjects
           </div>

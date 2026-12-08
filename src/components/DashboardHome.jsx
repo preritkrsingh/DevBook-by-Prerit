@@ -26,13 +26,13 @@ export default function DashboardHome({
       : null;
 
   return (
-    <div className="mx-auto max-w-[1120px] space-y-10 py-2">
+    <div className="mx-auto max-w-[1120px] space-y-8 py-1 sm:space-y-10 sm:py-2">
       {/* Page / Section Header */}
       <header className="max-w-2xl">
         <div className="font-mono text-[12px] font-medium text-[var(--subtle-foreground)]">
           /{subject.id} · {sections.length} sections · {totalTopics} topics
         </div>
-        <h1 className="font-display mt-2.5 text-[32px] font-bold leading-[1.12] tracking-[-0.02em] text-[var(--foreground)] sm:text-[36px]">
+        <h1 className="font-display mt-2.5 text-[26px] font-bold leading-[1.15] tracking-[-0.02em] text-[var(--foreground)] sm:text-[36px] sm:leading-[1.12]">
           {subject.name}
         </h1>
         <p className="mt-2 text-[15px] text-[var(--muted-foreground)]">
@@ -41,8 +41,8 @@ export default function DashboardHome({
       </header>
 
       {/* 2 Compact Tactile Stat Cards */}
-      <div className="grid gap-6 sm:grid-cols-2">
-        <Card className="p-6">
+      <div className="grid gap-4 sm:grid-cols-2 sm:gap-6">
+        <Card className="p-4 sm:p-6">
           <div className="font-mono text-[12px] text-[var(--subtle-foreground)]">
             topics completed
           </div>
@@ -55,7 +55,7 @@ export default function DashboardHome({
           <Progress value={pct} className="mt-4" />
         </Card>
 
-        <Card className="p-6">
+        <Card className="p-4 sm:p-6">
           <div className="font-mono text-[12px] text-[var(--subtle-foreground)]">
             average test score
           </div>
@@ -69,7 +69,7 @@ export default function DashboardHome({
       </div>
 
       {/* 2-Column Responsive Section Card Grid */}
-      <section className="grid grid-cols-1 gap-6 md:grid-cols-2">
+      <section className="grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2">
         {sections.map((sec, idx) => {
           const secDone = sec.guides.filter((g) => completedGuides[g.id]).length;
           const secQuiz = sec.guides.reduce((sum, g) => sum + (g.quizCount || 0), 0);
@@ -80,7 +80,7 @@ export default function DashboardHome({
             <article
               key={sec.id}
               onClick={() => sec.guides[0] && onSelectGuide(sec.guides[0].id)}
-              className="tactile-card tactile-card-interactive flex flex-col justify-between p-6 sm:p-7 cursor-pointer"
+              className="tactile-card tactile-card-interactive flex flex-col justify-between p-5 sm:p-7 cursor-pointer"
             >
               <div>
                 {/* 1. Top Row */}
@@ -97,7 +97,7 @@ export default function DashboardHome({
                 <h2 className="font-display mt-3 text-[20px] font-bold leading-snug tracking-[-0.02em] text-[var(--foreground)] sm:text-[22px]">
                   {sec.title}
                 </h2>
-                <p className="mt-1.5 truncate text-[14px] text-[var(--muted-foreground)]">
+                <p className="mt-1.5 line-clamp-2 text-[14px] text-[var(--muted-foreground)]">
                   Starts with: {firstTitle}
                 </p>
               </div>
@@ -124,7 +124,7 @@ export default function DashboardHome({
         {/* Approach Finder Tool Card */}
         <article
           onClick={() => onSelectGuide('__approach_finder__')}
-          className="tactile-card tactile-card-interactive flex flex-col justify-between p-6 sm:p-7 cursor-pointer"
+          className="tactile-card tactile-card-interactive flex flex-col justify-between p-5 sm:p-7 cursor-pointer"
         >
           <div>
             <div className="flex items-center justify-between gap-3 font-mono text-[12px]">
@@ -138,7 +138,7 @@ export default function DashboardHome({
             <h2 className="font-display mt-3 text-[20px] font-bold leading-snug tracking-[-0.02em] text-[var(--foreground)] sm:text-[22px]">
               Data Structure &amp; Approach Finder
             </h2>
-            <p className="mt-1.5 truncate text-[14px] text-[var(--muted-foreground)]">
+            <p className="mt-1.5 line-clamp-2 text-[14px] text-[var(--muted-foreground)]">
               Pick problem input &amp; goal to get the exact approach, complexity &amp; Java template.
             </p>
           </div>

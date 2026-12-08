@@ -74,8 +74,22 @@ export default function InlineSearch({ guides, onSelectGuide }) {
   };
 
   return (
-    <div ref={containerRef} className="relative min-w-0 flex-1 sm:max-w-xs">
-      <div className="flex h-9 items-center gap-2 rounded-full border-[1.5px] border-[var(--ink)] bg-[var(--card)] px-3.5 shadow-[2px_3px_0px_var(--ink-shadow)] transition-colors duration-150 focus-within:ring-2 focus-within:ring-[var(--ring)]">
+    <div ref={containerRef} className="relative min-w-0 sm:w-44 md:w-48 lg:w-64">
+      {/* Mobile Search Trigger Button (< sm) */}
+      <button
+        type="button"
+        onClick={() => {
+          setOpen((v) => !v);
+          setTimeout(() => inputRef.current?.focus(), 20);
+        }}
+        className="inline-flex h-9 w-9 items-center justify-center tactile-pill bg-[var(--card)] text-[var(--foreground)] sm:hidden cursor-pointer"
+        aria-label="Search guides"
+      >
+        <Search size={16} strokeWidth={1.75} />
+      </button>
+
+      {/* Desktop / Tablet Inline Search Input (sm+) */}
+      <div className="hidden h-9 items-center gap-2 rounded-full border-[1.5px] border-[var(--ink)] bg-[var(--card)] px-3.5 shadow-[2px_3px_0px_var(--ink-shadow)] transition-colors duration-150 focus-within:ring-2 focus-within:ring-[var(--ring)] sm:flex">
         <Search size={16} strokeWidth={1.5} className="shrink-0 text-[var(--subtle-foreground)]" />
         <input
           ref={inputRef}
@@ -90,7 +104,7 @@ export default function InlineSearch({ guides, onSelectGuide }) {
           onKeyDown={handleKeyDown}
           placeholder="Search"
           aria-label="Search guides"
-          className="w-full bg-transparent text-[13px] text-[var(--foreground)] placeholder-[var(--subtle-foreground)] outline-none"
+          className="w-full min-w-0 bg-transparent text-[13px] text-[var(--foreground)] placeholder-[var(--subtle-foreground)] outline-none"
         />
         {query && (
           <button
@@ -100,7 +114,7 @@ export default function InlineSearch({ guides, onSelectGuide }) {
               setActiveIndex(0);
               inputRef.current?.focus();
             }}
-            className="flex h-5 w-5 items-center justify-center rounded-[4px] text-[var(--subtle-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)] cursor-pointer"
+            className="flex h-5 w-5 shrink-0 items-center justify-center rounded-[4px] text-[var(--subtle-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)] cursor-pointer"
             aria-label="Clear search"
           >
             <X size={14} strokeWidth={1.5} />
@@ -108,10 +122,49 @@ export default function InlineSearch({ guides, onSelectGuide }) {
         )}
       </div>
 
-      {/* Anchored Dropdown Results (Full width on mobile, anchored below input on sm+) */}
+      {/* Anchored Dropdown Results (Full width with mobile input on < sm, anchored below input on sm+) */}
       {open && (
-        <div className="fixed left-3 right-3 top-16 z-50 overflow-hidden rounded-[20px] border-[1.5px] border-[var(--ink)] bg-[var(--card)] shadow-[3px_4px_0px_var(--ink-shadow)] sm:absolute sm:left-0 sm:right-0 sm:top-12">
-          <div className="max-h-80 overflow-y-auto p-1.5">
+        <div className="fixed left-3 right-3 top-[70px] z-50 overflow-hidden rounded-[20px] border-[1.5px] border-[var(--ink)] bg-[var(--card)] shadow-[3px_4px_0px_var(--ink-shadow)] sm:absolute sm:left-auto sm:right-0 sm:top-12 sm:w-80 md:w-96">
+          {/* Mobile Search Input inside Dropdown */}
+          <div className="flex items-center gap-2 border-b border-[var(--divider)] px-3.5 py-2.5 sm:hidden">
+            <Search size={16} strokeWidth={1.5} className="shrink-0 text-[var(--subtle-foreground)]" />
+            <input
+              type="text"
+              value={query}
+              autoFocus
+              onChange={(e) => {
+                setQuery(e.target.value);
+                setActiveIndex(0);
+              }}
+              onKeyDown={handleKeyDown}
+              placeholder="Search topics..."
+              aria-label="Search guides mobile"
+              className="w-full min-w-0 bg-transparent text-[14px] text-[var(--foreground)] placeholder-[var(--subtle-foreground)] outline-none"
+            />
+            {query ? (
+              <button
+                type="button"
+                onClick={() => {
+                  setQuery('');
+                  setActiveIndex(0);
+                }}
+                className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[4px] text-[var(--subtle-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)] cursor-pointer"
+                aria-label="Clear search"
+              >
+                <X size={14} strokeWidth={1.5} />
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[4px] text-[var(--subtle-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)] cursor-pointer"
+                aria-label="Close search"
+              >
+                <X size={14} strokeWidth={1.5} />
+              </button>
+            )}
+          </div>
+          <div className="max-h-[60vh] sm:max-h-80 overflow-y-auto p-1.5">
             {results.length === 0 ? (
               <div className="py-8 text-center text-[13px] text-[var(--subtle-foreground)]">
                 No guides match &ldquo;{query}&rdquo;

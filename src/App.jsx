@@ -186,9 +186,9 @@ export default function App() {
 
       {/* Full-Width Neo-Brutalist Top Navbar */}
       <header className="sticky top-0 z-40 border-b-[1.5px] border-[var(--ink)] bg-[var(--card)]">
-        <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6">
+        <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-2 px-3 sm:gap-4 sm:px-6">
           {/* Left: Sidebar Toggle + Bold Brand Wordmark + Subject Switcher */}
-          <div className="flex shrink-0 items-center gap-2.5 sm:gap-3">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
             {view === 'workspace' && (
               <>
                 <button
@@ -222,17 +222,17 @@ export default function App() {
             <button
               type="button"
               onClick={goToLanding}
-              className="flex items-baseline gap-1.5 text-left cursor-pointer"
+              className="flex shrink-0 items-baseline gap-1.5 text-left cursor-pointer"
             >
-              <span className="font-display text-[19px] font-bold tracking-[-0.02em] text-[var(--foreground)]">
+              <span className="font-display text-[17px] font-bold tracking-[-0.02em] text-[var(--foreground)] sm:text-[19px]">
                 DevBook
               </span>
-              <span className="hidden font-mono text-[12px] text-[var(--subtle-foreground)] sm:inline">
+              <span className="hidden font-mono text-[12px] text-[var(--subtle-foreground)] xl:inline">
                 by Prerit
               </span>
             </button>
 
-            <span className="text-[var(--divider)]">/</span>
+            <span className="hidden text-[var(--divider)] sm:inline">/</span>
 
             <SubjectSwitcher
               activeSubjectId={activeSubject.id}
@@ -241,7 +241,7 @@ export default function App() {
           </div>
 
           {/* Centre: Clean Spaced Navigation Links (Plain Text, No Background) */}
-          <nav className="hidden items-center gap-6 md:flex">
+          <nav className="hidden items-center gap-4 md:flex lg:gap-6">
             <button
               type="button"
               onClick={() => selectGuide(null)}
@@ -278,7 +278,7 @@ export default function App() {
           </nav>
 
           {/* Right: Inline Search + Circular Theme Toggle + Solid Orange Pill CTA */}
-          <div className="flex min-w-0 items-center justify-end gap-2.5">
+          <div className="flex shrink-0 items-center justify-end gap-2 sm:gap-2.5">
             <InlineSearch guides={guides} onSelectGuide={selectGuide} />
 
             <button
@@ -298,7 +298,9 @@ export default function App() {
             <button
               type="button"
               onClick={() => selectGuide(null)}
-              className="hidden h-9 shrink-0 items-center gap-1.5 tactile-pill bg-[#F26B27] px-4 text-[13px] font-semibold text-[#111111] sm:inline-flex cursor-pointer"
+              className={`hidden h-9 shrink-0 items-center gap-1.5 tactile-pill bg-[#F26B27] px-4 text-[13px] font-semibold text-[#111111] cursor-pointer ${
+                view === 'landing' ? 'sm:inline-flex' : 'lg:inline-flex'
+              }`}
             >
               Start Learning
               <ArrowRight size={14} strokeWidth={2} />
@@ -325,7 +327,7 @@ export default function App() {
             {/* Mobile Drawer Backdrop */}
             {mobileMenuOpen && (
               <div
-                className="fixed inset-0 top-14 z-30 bg-black/50 lg:hidden"
+                className="fixed inset-0 top-16 z-30 bg-black/50 lg:hidden"
                 onClick={() => setMobileMenuOpen(false)}
               />
             )}
@@ -334,7 +336,7 @@ export default function App() {
             <aside
               className={`${
                 mobileMenuOpen
-                  ? 'fixed top-16 bottom-0 left-0 z-40 block w-[272px] shadow-2xl'
+                  ? 'fixed top-16 bottom-0 left-0 z-40 block w-[280px] max-w-[85vw] shadow-2xl'
                   : 'hidden'
               } ${
                 sidebarOpen
@@ -342,8 +344,8 @@ export default function App() {
                   : 'lg:hidden'
               } shrink-0 border-r-[1.5px] border-[var(--ink)] bg-[var(--card)] px-3.5 py-4 overflow-y-auto`}
             >
-              {/* Mobile Overview & Approach Finder Links */}
-              <div className="mb-3 space-y-1 sm:hidden">
+              {/* Mobile & Small-Tablet Overview & Approach Finder Links */}
+              <div className="mb-3 space-y-1 md:hidden">
                 <button
                   type="button"
                   onClick={() => selectGuide(null)}
@@ -503,7 +505,7 @@ export default function App() {
             </aside>
 
             {/* Center Reading / Workspace Area */}
-            <main className="min-w-0 flex-1 px-4 py-6 sm:px-8 lg:px-10">
+            <main className="min-w-0 flex-1 px-3.5 py-5 sm:px-6 sm:py-6 lg:px-10">
               <div
                 className={`mx-auto transition-[max-width] duration-200 ${
                   sidebarOpen ? 'max-w-4xl' : 'max-w-6xl prose-expanded'
@@ -582,7 +584,7 @@ export default function App() {
                           </div>
                         </button>
                       ) : (
-                        <div />
+                        <div className="hidden sm:block" />
                       )}
 
                       {nextGuide && (

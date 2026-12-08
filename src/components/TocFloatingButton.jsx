@@ -30,7 +30,7 @@ export default function TocFloatingButton({ headings }) {
   if (!headings || headings.length === 0) return null;
 
   return (
-    <div ref={ref} className="fixed right-5 bottom-5 z-40">
+    <div ref={ref} className="fixed right-4 bottom-4 z-40 sm:right-5 sm:bottom-5">
       {open && (
         <div className="mb-2.5 w-72 max-w-[calc(100vw-2.5rem)] overflow-hidden rounded-[20px] border-[1.5px] border-[var(--ink)] bg-[var(--card)] shadow-[3px_4px_0px_var(--ink-shadow)]">
           <div className="flex h-10 items-center justify-between border-b border-[var(--divider)] px-4">

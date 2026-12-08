@@ -41,14 +41,14 @@ export default function LandingPage({
   ];
 
   return (
-    <div className="mx-auto max-w-[1120px] px-4 py-12 sm:px-6 sm:py-16">
+    <div className="mx-auto max-w-[1120px] px-4 py-8 sm:px-6 sm:py-16">
       {/* Page / Section Header */}
       <header className="max-w-2xl">
         <div className="font-mono text-[12px] font-medium text-[var(--subtle-foreground)]">
           devbook by prerit · {allGuidesCount} topics · {totalQuizCount} questions · {completedCount} completed
         </div>
 
-        <h1 className="font-display mt-3 text-[32px] font-bold leading-[1.12] tracking-[-0.02em] text-[var(--foreground)] sm:text-[36px]">
+        <h1 className="font-display mt-3 text-[26px] font-bold leading-[1.15] tracking-[-0.02em] text-[var(--foreground)] sm:text-[36px] sm:leading-[1.12]">
           Engineering notes built for recall, not skimming
         </h1>
 
@@ -77,12 +77,12 @@ export default function LandingPage({
       </header>
 
       {/* 2-Column Responsive Card Grid */}
-      <section className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
+      <section className="mt-8 grid grid-cols-1 gap-5 sm:mt-12 sm:gap-6 md:grid-cols-2">
         {cards.map((card, idx) => (
           <article
             key={card.id}
             onClick={card.onClick}
-            className="tactile-card tactile-card-interactive flex flex-col justify-between p-6 sm:p-7 cursor-pointer"
+            className="tactile-card tactile-card-interactive flex flex-col justify-between p-5 sm:p-7 cursor-pointer"
           >
             <div>
               {/* 1. Top Row */}
@@ -99,7 +99,7 @@ export default function LandingPage({
               <h2 className="font-display mt-3 text-[20px] font-bold leading-snug tracking-[-0.02em] text-[var(--foreground)] sm:text-[22px]">
                 {card.title}
               </h2>
-              <p className="mt-1.5 truncate text-[14px] text-[var(--muted-foreground)]">
+              <p className="mt-1.5 line-clamp-2 text-[14px] text-[var(--muted-foreground)]">
                 {card.description}
               </p>
             </div>
@@ -110,10 +110,10 @@ export default function LandingPage({
 
               {/* 4. Bottom Row */}
               <div className="flex items-center justify-between gap-3">
-                <span className="font-mono text-[12px] text-[var(--subtle-foreground)]">
+                <span className="min-w-0 truncate font-mono text-[12px] text-[var(--subtle-foreground)]">
                   {card.route}
                 </span>
-                <span className="inline-flex h-8 items-center gap-1.5 tactile-pill bg-[var(--card)] px-3.5 text-[12.5px] font-medium text-[var(--foreground)]">
+                <span className="inline-flex h-8 shrink-0 items-center gap-1.5 tactile-pill bg-[var(--card)] px-3.5 text-[12.5px] font-medium text-[var(--foreground)]">
                   {card.cta}
                   <ArrowRight size={13} strokeWidth={1.75} />
                 </span>
