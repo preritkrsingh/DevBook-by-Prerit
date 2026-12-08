@@ -260,10 +260,43 @@
   font-weight: 500;
 }
 
-/* Clean dark editor background on fenced code blocks */
+/* Theme-adaptive code block background & light-mode GitHub syntax tokens */
 .hljs {
-  background: #111215 !important;
+  background: var(--card) !important;
   padding: 0 !important;
+}
+
+:root:not(.dark) .hljs {
+  color: #111111 !important;
+}
+:root:not(.dark) .hljs-comment,
+:root:not(.dark) .hljs-quote {
+  color: #6e7781 !important;
+}
+:root:not(.dark) .hljs-keyword,
+:root:not(.dark) .hljs-selector-tag,
+:root:not(.dark) .hljs-subst {
+  color: #cf222e !important;
+}
+:root:not(.dark) .hljs-number,
+:root:not(.dark) .hljs-literal,
+:root:not(.dark) .hljs-variable,
+:root:not(.dark) .hljs-template-variable {
+  color: #0550ae !important;
+}
+:root:not(.dark) .hljs-string,
+:root:not(.dark) .hljs-doctag {
+  color: #0a3069 !important;
+}
+:root:not(.dark) .hljs-title,
+:root:not(.dark) .hljs-section,
+:root:not(.dark) .hljs-selector-id {
+  color: #8250df !important;
+}
+:root:not(.dark) .hljs-type,
+:root:not(.dark) .hljs-built_in,
+:root:not(.dark) .hljs-class .hljs-title {
+  color: #953800 !important;
 }
 
 /* Editorial diagram-design inline SVG container */

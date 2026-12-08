@@ -62,20 +62,20 @@ function CodeBlock({ className, children }) {
   };
 
   return (
-    <div className="my-4 overflow-hidden rounded-[12px] border border-[var(--border)] bg-[#111215] text-[#ededed]">
-      <div className="flex h-9 items-center justify-between border-b border-[rgba(237,237,237,0.08)] bg-[#18191d] px-4">
-        <span className="font-mono text-[12px] text-[#85858b]">
+    <div className="my-5 overflow-hidden rounded-[18px] border-[1.5px] border-[var(--ink)] bg-[var(--card)] text-[var(--foreground)] shadow-[2px_3px_0px_var(--ink-shadow)]">
+      <div className="flex h-9 items-center justify-between border-b border-[var(--divider)] bg-[var(--muted)] px-4">
+        <span className="font-mono text-[12px] text-[var(--subtle-foreground)]">
           {lang || 'text'}
         </span>
         <button
           type="button"
           onClick={handleCopy}
-          className="inline-flex h-7 items-center gap-1.5 rounded-[6px] px-2 text-[12px] font-medium text-[#a1a1a6] transition-colors duration-150 hover:bg-[#19191b] hover:text-[#ededed] cursor-pointer"
+          className="inline-flex h-7 items-center gap-1.5 rounded-full px-2.5 text-[12px] font-medium text-[var(--muted-foreground)] transition-colors duration-150 hover:bg-[var(--card)] hover:text-[var(--foreground)] cursor-pointer"
         >
           {copied ? (
             <>
-              <Check size={14} strokeWidth={1.5} className="text-[#4cc38a]" />
-              <span className="text-[#4cc38a]">Copied</span>
+              <Check size={14} strokeWidth={1.75} className="text-[var(--positive)]" />
+              <span className="text-[var(--positive)]">Copied</span>
             </>
           ) : (
             <>
@@ -85,7 +85,7 @@ function CodeBlock({ className, children }) {
           )}
         </button>
       </div>
-      <pre className="overflow-x-auto bg-[#111215] p-4 text-[13px] leading-relaxed">
+      <pre className="overflow-x-auto bg-[var(--card)] p-4 text-[13px] leading-relaxed">
         {highlighted ? (
           <code
             className={`hljs language-${lang}`}
