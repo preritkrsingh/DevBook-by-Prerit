@@ -167,16 +167,23 @@
 .prose-docs table {
   width: 100%;
   border-collapse: collapse;
-  margin: 1.25rem 0;
+  margin: 0;
   font-size: 0.875rem;
-  display: block;
-  overflow-x: auto;
 }
 
 .prose-docs th, .prose-docs td {
-  border: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
   padding: 0.55rem 0.85rem;
   text-align: left;
+}
+
+.prose-docs th:last-child, .prose-docs td:last-child {
+  border-right: none;
+}
+
+.prose-docs tbody tr:last-child td {
+  border-bottom: none;
 }
 
 .prose-docs th {

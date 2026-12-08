@@ -118,6 +118,13 @@ export default function MarkdownReader({ content, onNavigateLink }) {
             const id = slugify(getTextFromChildren(children));
             return <h2 id={id}>{children}</h2>;
           },
+          table({ children }) {
+            return (
+              <div className="my-5 overflow-x-auto rounded-[12px] border border-[var(--border)] bg-[var(--card)]">
+                <table>{children}</table>
+              </div>
+            );
+          },
           h3({ children }) {
             const id = slugify(getTextFromChildren(children));
             return <h3 id={id}>{children}</h3>;
