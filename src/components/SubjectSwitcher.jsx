@@ -36,12 +36,6 @@ export const SUBJECTS = [
     ],
   },
   {
-    id: 'programming-in-c',
-    name: 'Programming in C',
-    subtitle: 'Pointers, recursion, arrays & structs',
-    sectionIds: ['09_Programming_in_C'],
-  },
-  {
     id: 'data-structures',
     name: 'Data Structures & Algorithms',
     subtitle: 'Complexity, trees, graphs & problem patterns',
