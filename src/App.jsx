@@ -10,6 +10,7 @@ import DashboardHome from './components/DashboardHome';
 import LandingPage from './components/LandingPage';
 import TocFloatingButton from './components/TocFloatingButton';
 import ApproachFinder from './components/ApproachFinder';
+import Footer from './components/Footer';
 import { Button } from './components/ui/button';
 import {
   Sun,
@@ -318,6 +319,7 @@ export default function App() {
             allGuidesCount={allGuides.length}
             totalQuizCount={totalQuizCount}
             completedCount={totalCompletedAll}
+            completedGuides={completedGuides}
             onOpenWorkspace={() => selectGuide(null)}
             onOpenFinder={() => selectGuide('__approach_finder__')}
             onSelectSubject={handleSubjectChange}
@@ -613,27 +615,16 @@ export default function App() {
         )}
       </div>
 
-      {/* Small Minimal Footer */}
-      <footer className="border-t-[1.5px] border-[var(--ink)] bg-[var(--card)]">
-        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-4 text-[12px] text-[var(--subtle-foreground)] sm:px-6">
-          <div className="flex items-center gap-2">
-            <span className="font-medium text-[var(--foreground)]">DevBook by Prerit</span>
-            <span>·</span>
-            <span>Built for focused engineering study</span>
-          </div>
-          <div className="flex items-center gap-4 font-mono text-[11px] tabular-nums">
-            <span>{allGuides.length} topics</span>
-            <a
-              href="https://github.com/preritkrsingh/DevBook-by-Prerit"
-              target="_blank"
-              rel="noreferrer"
-              className="transition-colors duration-150 hover:text-[var(--foreground)]"
-            >
-              GitHub
-            </a>
-          </div>
-        </div>
-      </footer>
+      {/* Responsive Neo-Brutalist Footer */}
+      <Footer
+        totalTopics={allGuides.length}
+        totalQuizCount={totalQuizCount}
+        completedCount={totalCompletedAll}
+        onSelectSubject={handleSubjectChange}
+        onOpenOverview={() => selectGuide(null)}
+        onOpenFinder={() => selectGuide('__approach_finder__')}
+        onGoHome={goToLanding}
+      />
 
       {/* Floating Button for Table of Contents ONLY */}
       {view === 'workspace' && currentGuide && activeTab === 'read' && (
