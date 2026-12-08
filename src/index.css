@@ -12,6 +12,7 @@
   --card-foreground: #111111;
   --muted: #F3F3F3;
   --muted-foreground: #555555;
+  --prose-text: #222222;
   --subtle-foreground: #666666;
   --border: #111111;
   --ink: #111111;
@@ -35,6 +36,7 @@
   --card-foreground: #F5F5F5;
   --muted: #242428;
   --muted-foreground: #A6A6AE;
+  --prose-text: #DCDCE2;
   --subtle-foreground: #85858E;
   --border: rgba(245, 245, 245, 0.22);
   --ink: rgba(245, 245, 245, 0.24);
@@ -130,10 +132,12 @@
   background: rgba(133, 133, 139, 0.5);
 }
 
-/* Prose Reader Typography */
+/* Prose Reader Typography (Atkinson Hyperlegible for Maximum Reading Clarity) */
 .prose-docs {
-  line-height: 1.75;
-  font-size: 0.96rem;
+  font-family: "Atkinson Hyperlegible", "Inter", ui-sans-serif, system-ui, sans-serif;
+  line-height: 1.8;
+  font-size: 1.03rem;
+  max-width: 74ch;
   color: var(--foreground);
   overflow-wrap: break-word;
   word-wrap: break-word;
@@ -173,19 +177,19 @@
 }
 
 .prose-docs p {
-  margin-bottom: 1rem;
-  color: var(--muted-foreground);
+  margin-bottom: 1.05rem;
+  color: var(--prose-text);
 }
 
 .prose-docs strong {
-  font-weight: 600;
+  font-weight: 700;
   color: var(--foreground);
 }
 
 .prose-docs ul, .prose-docs ol {
-  margin-bottom: 1rem;
+  margin-bottom: 1.05rem;
   padding-left: 1.5rem;
-  color: var(--muted-foreground);
+  color: var(--prose-text);
 }
 
 .prose-docs ul {
