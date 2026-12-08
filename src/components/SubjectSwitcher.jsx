@@ -36,6 +36,12 @@ export const SUBJECTS = [
     ],
   },
   {
+    id: 'c-gate',
+    name: 'Programming in C (GATE)',
+    subtitle: 'Pointers, recursion, memory layout & code tracing',
+    sectionIds: ['23_C_GATE'],
+  },
+  {
     id: 'data-structures',
     name: 'Data Structures & Algorithms',
     subtitle: 'Complexity, trees, graphs & problem patterns',
