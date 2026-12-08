@@ -73,7 +73,7 @@ export default function SubjectSwitcher({ activeSubjectId, onSelectSubject }) {
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="inline-flex h-8 items-center gap-1.5 sketch-radius-sm border-2 border-[var(--ink-border)] bg-[var(--card)] px-2.5 text-[12.5px] font-medium text-[var(--foreground)] shadow-[2px_2px_0px_0px_var(--ink-shadow)] transition-colors duration-150 hover:bg-[var(--muted)] cursor-pointer"
+        className="inline-flex h-8 items-center gap-1.5 rounded-[8px] px-2.5 text-[13px] font-medium text-[var(--foreground)] transition-colors duration-150 hover:bg-[var(--muted)] cursor-pointer"
         aria-expanded={open}
         aria-label="Switch subject"
       >
@@ -82,7 +82,7 @@ export default function SubjectSwitcher({ activeSubjectId, onSelectSubject }) {
       </button>
 
       {open && (
-        <div className="absolute left-0 top-10 z-50 w-64 overflow-hidden sketch-radius border-2 border-[var(--ink-border)] bg-[var(--card)] p-1.5 shadow-[5px_5px_0px_0px_var(--ink-shadow)]">
+        <div className="absolute left-0 top-10 z-50 w-64 overflow-hidden rounded-[12px] border border-[var(--border)] bg-[var(--card)] p-1.5 shadow-xl">
           <div className="px-2.5 py-1.5 text-[11px] font-medium text-[var(--subtle-foreground)]">
             Subjects
           </div>

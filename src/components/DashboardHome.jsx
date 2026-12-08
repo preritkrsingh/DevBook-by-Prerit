@@ -31,16 +31,16 @@ export default function DashboardHome({
 
   return (
     <div className="space-y-8">
-      {/* Hand-Inked Editorial Page Header */}
-      <div className="border-b-2 border-dashed border-[var(--ink-border)]/35 pb-6">
-        <div className="flex flex-wrap items-center gap-2 font-mono text-[12px] text-[var(--subtle-foreground)]">
-          <span className="font-semibold text-[var(--foreground)]">ACTIVE TRACK</span>
+      {/* Calm Editorial Page Header */}
+      <div className="border-b border-[var(--border)] pb-6">
+        <div className="flex flex-wrap items-center gap-2 text-[12px] text-[var(--subtle-foreground)]">
+          <span className="font-mono">Active track</span>
           <span>/</span>
           <span className="text-[var(--foreground)]">
             {subject.name} — {subject.subtitle}
           </span>
         </div>
-        <h1 className="font-serif-editorial mt-2 text-[28px] font-bold tracking-[-0.02em] text-[var(--foreground)] sm:text-[34px]">
+        <h1 className="mt-2 text-[28px] font-medium tracking-[-0.02em] text-[var(--foreground)] sm:text-[32px]">
           {subject.name} workspace
         </h1>
         <p className="mt-1.5 max-w-2xl text-[14px] text-[var(--muted-foreground)]">
@@ -79,15 +79,15 @@ export default function DashboardHome({
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Curriculum Ledger */}
         <Card className="lg:col-span-8 overflow-hidden">
-          <div className="flex items-center justify-between border-b-2 border-[var(--ink-border)] bg-[var(--muted)]/50 px-5 py-3.5">
-            <h2 className="font-serif-editorial text-[16px] font-semibold text-[var(--foreground)]">
+          <div className="flex items-center justify-between border-b border-[var(--border)] px-5 py-3.5">
+            <h2 className="text-[14px] font-medium text-[var(--foreground)]">
               Curriculum ledger
             </h2>
             <span className="font-mono text-[12px] tabular-nums text-[var(--subtle-foreground)]">
               {curriculumSections.length} {curriculumSections.length === 1 ? 'section' : 'sections'}
             </span>
           </div>
-          <div className="divide-y divide-[var(--ink-border)]/20">
+          <div className="divide-y divide-[var(--border)]">
             {curriculumSections.map((sec, idx) => {
               const secDone = sec.guides.filter((g) => completedGuides[g.id]).length;
               const secPct = sec.guides.length
@@ -152,7 +152,7 @@ export default function DashboardHome({
                   Core references
                 </h2>
               </div>
-              <div className="divide-y divide-[var(--ink-border)]/20">
+              <div className="divide-y divide-[var(--border)]">
                 {coreRefs.slice(0, 4).map((ref) => (
                   <button
                     key={ref.id}

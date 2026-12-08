@@ -10,7 +10,6 @@ import DashboardHome from './components/DashboardHome';
 import LandingPage from './components/LandingPage';
 import TocFloatingButton from './components/TocFloatingButton';
 import ApproachFinder from './components/ApproachFinder';
-import { SketchMascotIcon } from './components/SketchIcons';
 import { Button } from './components/ui/button';
 import {
   Sun,
@@ -33,7 +32,7 @@ import {
 export default function App() {
   const { sections: allSections, guides: allGuides } = guidesData;
 
-  const [theme, setTheme] = useLocalStorage('devbook_theme', 'light');
+  const [theme, setTheme] = useLocalStorage('devbook_theme', 'dark');
   const [view, setView] = useLocalStorage('devbook_view', 'landing');
   const [sidebarOpen, setSidebarOpen] = useLocalStorage('devbook_sidebar_open', true);
   const [activeSubjectId, setActiveSubjectId] = useLocalStorage('devbook_subject', 'java-all');
@@ -185,8 +184,8 @@ export default function App() {
         </div>
       )}
 
-      {/* Hand-Inked Top Navbar */}
-      <header className="sticky top-0 z-40 border-b-2 border-[var(--ink-border)] bg-[var(--card)]/95 backdrop-blur-sm">
+      {/* Unslopped Top Navbar (56px, flat typography + quiet controls) */}
+      <header className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--background)]/95 backdrop-blur-sm">
         <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-6">
           {/* Left: Sidebar Toggle + Flat Wordmark + Quiet Subject Switcher */}
           <div className="flex shrink-0 items-center gap-2 sm:gap-3">
@@ -223,17 +222,14 @@ export default function App() {
             <button
               type="button"
               onClick={goToLanding}
-              className="flex items-center gap-2 text-left cursor-pointer group"
+              className="flex items-baseline gap-1.5 text-left cursor-pointer"
             >
-              <SketchMascotIcon className="h-7 w-7 text-[var(--foreground)] transition-transform duration-150 group-hover:-rotate-6" />
-              <div className="flex items-baseline gap-1.5">
-                <span className="font-serif-editorial text-[17px] font-bold tracking-[-0.01em] text-[var(--foreground)]">
-                  DevBook
-                </span>
-                <span className="hidden font-mono text-[11px] text-[var(--subtle-foreground)] sm:inline">
-                  by Prerit
-                </span>
-              </div>
+              <span className="text-[15px] font-medium tracking-[-0.01em] text-[var(--foreground)]">
+                DevBook
+              </span>
+              <span className="hidden text-[12px] text-[var(--subtle-foreground)] sm:inline">
+                by Prerit
+              </span>
             </button>
 
             <span className="text-[var(--border)]">/</span>
@@ -251,23 +247,23 @@ export default function App() {
             <button
               type="button"
               onClick={() => selectGuide('__approach_finder__')}
-              className={`hidden h-8 items-center gap-1.5 sketch-radius-sm border-2 px-2.5 text-[12.5px] font-medium transition-all duration-150 sm:inline-flex cursor-pointer ${
+              className={`hidden h-8 items-center gap-1.5 rounded-[8px] px-2.5 text-[13px] transition-colors duration-150 sm:inline-flex cursor-pointer ${
                 view === 'workspace' && selectedId === '__approach_finder__'
-                  ? 'border-[var(--ink-border)] bg-[var(--accent)] text-[#111110] shadow-[2px_2px_0px_0px_var(--ink-shadow)]'
-                  : 'border-[var(--ink-border)] bg-[var(--card)] text-[var(--foreground)] shadow-[2px_2px_0px_0px_var(--ink-shadow)] hover:bg-[var(--muted)] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none'
+                  ? 'bg-[var(--muted)] font-medium text-[var(--foreground)]'
+                  : 'text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)]'
               }`}
             >
-              <Compass size={14} strokeWidth={1.75} />
+              <Compass size={14} strokeWidth={1.5} className="text-[var(--accent)]" />
               Approach Finder
             </button>
 
             <button
               type="button"
               onClick={() => selectGuide(null)}
-              className={`hidden h-8 items-center gap-1.5 sketch-radius-sm border-2 px-2.5 text-[12.5px] font-medium transition-all duration-150 sm:inline-flex cursor-pointer ${
+              className={`hidden h-8 items-center gap-1.5 rounded-[8px] px-2.5 text-[13px] transition-colors duration-150 sm:inline-flex cursor-pointer ${
                 view === 'workspace' && !currentGuide && selectedId !== '__approach_finder__'
-                  ? 'border-[var(--ink-border)] bg-[var(--foreground)] text-[var(--background)] shadow-[2px_2px_0px_0px_var(--ink-shadow)]'
-                  : 'border-[var(--ink-border)] bg-[var(--card)] text-[var(--foreground)] shadow-[2px_2px_0px_0px_var(--ink-shadow)] hover:bg-[var(--muted)] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none'
+                  ? 'bg-[var(--muted)] font-medium text-[var(--foreground)]'
+                  : 'text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)]'
               }`}
             >
               Overview
@@ -276,9 +272,9 @@ export default function App() {
             <button
               type="button"
               onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
-              className="inline-flex h-8 w-8 shrink-0 items-center justify-center sketch-radius-sm border-2 border-[var(--ink-border)] bg-[var(--card)] text-[var(--foreground)] shadow-[2px_2px_0px_0px_var(--ink-shadow)] transition-all duration-150 hover:bg-[var(--muted)] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none cursor-pointer"
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] text-[var(--muted-foreground)] transition-colors duration-150 hover:bg-[var(--muted)] hover:text-[var(--foreground)] cursor-pointer"
               aria-label="Toggle theme"
-              title={theme === 'dark' ? 'Switch to paper light theme' : 'Switch to dark theme'}
+              title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
             >
               {theme === 'dark' ? (
                 <Sun size={16} strokeWidth={1.5} />
@@ -320,7 +316,7 @@ export default function App() {
                 sidebarOpen
                   ? 'lg:sticky lg:top-14 lg:block lg:h-[calc(100vh-3.5rem)] lg:w-[260px]'
                   : 'lg:hidden'
-              } shrink-0 border-r-2 border-[var(--ink-border)] bg-[var(--card)] px-3 py-4 overflow-y-auto`}
+              } shrink-0 border-r border-[var(--border)] bg-[var(--background)] px-3 py-4 overflow-y-auto`}
             >
               {/* Mobile Overview & Approach Finder Links */}
               <div className="mb-3 space-y-1 sm:hidden">
@@ -540,19 +536,19 @@ export default function App() {
                     )}
 
                     {/* Prev / Next Footer */}
-                    <div className="mt-12 grid gap-4 border-t-2 border-dashed border-[var(--ink-border)]/35 pt-6 sm:grid-cols-2">
+                    <div className="mt-12 grid gap-4 border-t border-[var(--border)] pt-6 sm:grid-cols-2">
                       {prevGuide ? (
                         <button
                           type="button"
                           onClick={() => selectGuide(prevGuide.id)}
-                          className="sketch-radius flex items-center gap-3 border-2 border-[var(--ink-border)] bg-[var(--card)] p-4 text-left shadow-[3px_3px_0px_0px_var(--ink-shadow)] transition-all duration-150 hover:-translate-x-[1px] hover:-translate-y-[1px] hover:bg-[var(--muted)] cursor-pointer"
+                          className="flex items-center gap-3 rounded-[12px] border border-[var(--border)] bg-[var(--card)] p-4 text-left transition-colors duration-150 hover:bg-[var(--muted)] cursor-pointer"
                         >
-                          <ArrowLeft size={16} strokeWidth={1.75} className="shrink-0 text-[var(--foreground)]" />
+                          <ArrowLeft size={16} strokeWidth={1.5} className="shrink-0 text-[var(--subtle-foreground)]" />
                           <div className="min-w-0">
-                            <div className="font-mono text-[11px] uppercase text-[var(--subtle-foreground)]">
+                            <div className="text-[12px] text-[var(--subtle-foreground)]">
                               Previous
                             </div>
-                            <div className="font-serif-editorial truncate text-[15px] font-semibold text-[var(--foreground)]">
+                            <div className="truncate text-[14px] font-medium text-[var(--foreground)]">
                               {prevGuide.title}
                             </div>
                           </div>
@@ -565,17 +561,17 @@ export default function App() {
                         <button
                           type="button"
                           onClick={() => selectGuide(nextGuide.id)}
-                          className="sketch-radius flex items-center justify-end gap-3 border-2 border-[var(--ink-border)] bg-[var(--card)] p-4 text-right shadow-[3px_3px_0px_0px_var(--ink-shadow)] transition-all duration-150 hover:-translate-x-[1px] hover:-translate-y-[1px] hover:bg-[var(--muted)] cursor-pointer"
+                          className="flex items-center justify-end gap-3 rounded-[12px] border border-[var(--border)] bg-[var(--card)] p-4 text-right transition-colors duration-150 hover:bg-[var(--muted)] cursor-pointer"
                         >
                           <div className="min-w-0">
-                            <div className="font-mono text-[11px] uppercase text-[var(--subtle-foreground)]">
+                            <div className="text-[12px] text-[var(--subtle-foreground)]">
                               Next
                             </div>
-                            <div className="font-serif-editorial truncate text-[15px] font-semibold text-[var(--foreground)]">
+                            <div className="truncate text-[14px] font-medium text-[var(--foreground)]">
                               {nextGuide.title}
                             </div>
                           </div>
-                          <ArrowRight size={16} strokeWidth={1.75} className="shrink-0 text-[var(--foreground)]" />
+                          <ArrowRight size={16} strokeWidth={1.5} className="shrink-0 text-[var(--subtle-foreground)]" />
                         </button>
                       )}
                     </div>
@@ -588,7 +584,7 @@ export default function App() {
       </div>
 
       {/* Small Minimal Footer */}
-      <footer className="border-t-2 border-[var(--ink-border)] bg-[var(--card)]">
+      <footer className="border-t border-[var(--border)] bg-[var(--background)]">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-4 text-[12px] text-[var(--subtle-foreground)] sm:px-6">
           <div className="flex items-center gap-2">
             <span className="font-medium text-[var(--foreground)]">DevBook by Prerit</span>
