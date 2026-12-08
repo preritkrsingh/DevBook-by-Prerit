@@ -318,7 +318,11 @@
   height: auto;
 }
 
-.diagram-frame svg > rect[x="0"][y="0"] {
+.diagram-frame svg > rect:first-of-type[x="0"][y="0"],
+.diagram-frame svg > rect:first-of-type[x="8"][y="8"],
+.diagram-frame svg > rect:first-of-type[x="10"][y="10"],
+.diagram-frame svg > rect:first-of-type[x="12"][y="12"],
+.diagram-frame svg > rect:first-of-type[x="16"][y="16"] {
   stroke: none !important;
 }
 
