@@ -1,22 +1,22 @@
 # DevBook by Prerit
 
 > **Engineering notes built for recall, not skimming.**  
-> A focused React + Vite study workspace for Java, Spring Boot, and Data Structures & Algorithms, pairing structured technical notes with 1,610 interactive self-test questions, 224 inline SVG diagrams, and a clean reading experience.
+> A focused React + Vite study workspace for Java, Spring Boot, C (GATE CSE), and Data Structures & Algorithms, pairing structured technical notes with 1,700 interactive self-test questions, 233 inline SVG diagrams, and a clean reading experience.
 
 ![React](https://img.shields.io/badge/React-19-141415?style=flat-square&logo=react&logoColor=f59e0b)
 ![Vite](https://img.shields.io/badge/Vite-8-141415?style=flat-square&logo=vite&logoColor=f59e0b)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-141415?style=flat-square&logo=tailwindcss&logoColor=f59e0b)
 ![shadcn/ui](https://img.shields.io/badge/shadcn%2Fui-Graphite_Theme-141415?style=flat-square)
-![Topics](https://img.shields.io/badge/Topics-177-f59e0b?style=flat-square)
-![Questions](https://img.shields.io/badge/Active_Recall-1610_Questions-f59e0b?style=flat-square)
+![Topics](https://img.shields.io/badge/Topics-187-f59e0b?style=flat-square)
+![Questions](https://img.shields.io/badge/Active_Recall-1700_Questions-f59e0b?style=flat-square)
 
 ---
 
 ## Highlights
 
-- **177 Complete Topics** — 6 Core References, 57 Java 21/25+ topics, **63 Java New (Full Mastery Rebuild across 9 Modules + Ecosystem)**, **29 Spring Boot topics**, and **22 Data Structures & Algorithms topics** (including **Pattern Recognition, Mind Maps & Approach Finder**).
-- **224 Inline SVG Diagrams** — Crisp, accessible, theme-adaptive architecture, memory, and algorithm diagrams embedded directly inside the notes.
-- **Interactive Self-Test & Flashcards** — 1,610 active-recall questions with reveal-and-grade workflows and saved scores.
+- **187 Complete Topics** — 6 Core References, 57 Java 21/25+ topics, **63 Java New (Full Mastery Rebuild across 9 Modules + Ecosystem)**, **10 Programming in C (GATE CSE) topics**, **29 Spring Boot topics**, and **22 Data Structures & Algorithms topics** (including **Pattern Recognition, Mind Maps & Approach Finder**).
+- **233 Inline SVG Diagrams** — Crisp, accessible, theme-adaptive architecture, memory, and algorithm diagrams embedded directly inside the notes.
+- **Interactive Self-Test & Flashcards** — 1,700 active-recall questions with reveal-and-grade workflows and saved scores.
 - **Floating Table of Contents** — Clean `Contents` floating button for quick section jumping while reading.
 - **30-Day Spaced Repetition Tracker** — Clickable `D0`, `D1`, `D3`, `D7`, `D15`, `D30` revision checkpoints and topic completion state persisted in `localStorage`.
 - **Subject / Skill Switcher** — Switch live between **Java 27** (full curriculum), **DSA in Java**, **Backend Engineering**, and **OOP & Design**.
