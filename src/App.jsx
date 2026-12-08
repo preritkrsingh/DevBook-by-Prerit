@@ -294,7 +294,6 @@ export default function App() {
             totalQuizCount={totalQuizCount}
             completedCount={totalCompletedAll}
             onOpenWorkspace={() => selectGuide(null)}
-            onOpenFinder={() => selectGuide('__approach_finder__')}
             onSelectSubject={handleSubjectChange}
           />
         ) : (
