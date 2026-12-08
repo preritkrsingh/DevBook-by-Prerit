@@ -75,7 +75,7 @@ export default function InlineSearch({ guides, onSelectGuide }) {
 
   return (
     <div ref={containerRef} className="relative min-w-0 flex-1 sm:max-w-xs">
-      <div className="flex h-8 items-center gap-2 rounded-[8px] border border-[var(--border)] bg-[var(--muted)]/60 px-2.5 transition-colors duration-150 focus-within:border-[var(--accent)]/50 focus-within:bg-[var(--card)] focus-within:ring-2 focus-within:ring-[var(--ring)]">
+      <div className="flex h-9 items-center gap-2 rounded-full border-[1.5px] border-[var(--ink)] bg-[var(--card)] px-3.5 shadow-[2px_3px_0px_var(--ink-shadow)] transition-colors duration-150 focus-within:ring-2 focus-within:ring-[var(--ring)]">
         <Search size={16} strokeWidth={1.5} className="shrink-0 text-[var(--subtle-foreground)]" />
         <input
           ref={inputRef}
@@ -110,7 +110,7 @@ export default function InlineSearch({ guides, onSelectGuide }) {
 
       {/* Anchored Dropdown Results (Full width on mobile, anchored below input on sm+) */}
       {open && (
-        <div className="fixed left-3 right-3 top-15 z-50 overflow-hidden rounded-[12px] border border-[var(--border)] bg-[var(--card)] shadow-xl sm:absolute sm:left-0 sm:right-0 sm:top-11">
+        <div className="fixed left-3 right-3 top-16 z-50 overflow-hidden rounded-[20px] border-[1.5px] border-[var(--ink)] bg-[var(--card)] shadow-[3px_4px_0px_var(--ink-shadow)] sm:absolute sm:left-0 sm:right-0 sm:top-12">
           <div className="max-h-80 overflow-y-auto p-1.5">
             {results.length === 0 ? (
               <div className="py-8 text-center text-[13px] text-[var(--subtle-foreground)]">

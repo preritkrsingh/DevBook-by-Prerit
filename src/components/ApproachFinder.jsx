@@ -681,13 +681,11 @@ export default function ApproachFinder({ onSelectGuide }) {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="border-b border-[var(--border)] pb-5">
-        <div className="flex flex-wrap items-center gap-2 text-[12px] text-[var(--subtle-foreground)]">
-          <span className="font-mono">Interactive tool</span>
-          <span>/</span>
-          <span className="text-[var(--foreground)]">Problem-to-Approach Selector</span>
+      <div className="border-b border-[var(--divider)] pb-5">
+        <div className="font-mono text-[12px] text-[var(--subtle-foreground)]">
+          /approach-finder · interactive tool
         </div>
-        <h1 className="mt-2 text-[26px] font-medium tracking-[-0.02em] text-[var(--foreground)] sm:text-[30px]">
+        <h1 className="font-display mt-2 text-[32px] font-bold tracking-[-0.02em] text-[var(--foreground)] sm:text-[36px]">
           Data Structure &amp; Approach Finder
         </h1>
         <p className="mt-1.5 max-w-2xl text-[14px] text-[var(--muted-foreground)]">
@@ -709,7 +707,7 @@ export default function ApproachFinder({ onSelectGuide }) {
               value={clueQuery}
               onChange={(e) => setClueQuery(e.target.value)}
               placeholder='Type problem clue (e.g. "longest substring without duplicate", "subarray sum k", "top k")...'
-              className="h-10 w-full rounded-[8px] border border-[var(--border)] bg-[var(--background)] pl-9 pr-3 text-[13px] text-[var(--foreground)] placeholder:text-[var(--subtle-foreground)] focus:border-[var(--accent)] focus:outline-none"
+              className="h-10 w-full rounded-full border-[1.5px] border-[var(--ink)] bg-[var(--card)] pl-10 pr-4 text-[13px] text-[var(--foreground)] placeholder:text-[var(--subtle-foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--ring)]"
             />
           </div>
           {clueQuery && (
@@ -733,7 +731,7 @@ export default function ApproachFinder({ onSelectGuide }) {
               key={c.label}
               type="button"
               onClick={() => handleQuickClue(c.query)}
-              className="rounded-[6px] border border-[var(--border)] bg-[var(--muted)]/60 px-2.5 py-1 text-[12px] text-[var(--muted-foreground)] transition-colors hover:border-[var(--accent)] hover:text-[var(--foreground)] cursor-pointer"
+              className="tactile-pill bg-[var(--card)] px-3 py-1 font-mono text-[11.5px] text-[var(--foreground)] cursor-pointer"
             >
               {c.label}
             </button>
@@ -758,10 +756,10 @@ export default function ApproachFinder({ onSelectGuide }) {
                   key={t.id}
                   type="button"
                   onClick={() => handleSelectInput(t.id)}
-                  className={`flex items-center justify-between rounded-[8px] border px-3 py-2 text-left text-[13px] transition-colors cursor-pointer ${
+                  className={`flex items-center justify-between rounded-[14px] border-[1.5px] px-3.5 py-2.5 text-left text-[13px] transition-colors cursor-pointer ${
                     active
-                      ? 'border-[var(--accent)] bg-[var(--accent-soft)] font-medium text-[var(--foreground)]'
-                      : 'border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)]'
+                      ? 'border-[var(--ink)] bg-[var(--accent-soft)] font-semibold text-[var(--foreground)] shadow-[2px_3px_0px_var(--ink-shadow)]'
+                      : 'border-[var(--divider)] bg-[var(--background)] text-[var(--muted-foreground)] hover:border-[var(--ink)] hover:text-[var(--foreground)]'
                   }`}
                 >
                   <span>{t.label}</span>
@@ -792,10 +790,10 @@ export default function ApproachFinder({ onSelectGuide }) {
                   key={r.id}
                   type="button"
                   onClick={() => setSelectedRuleId(r.id)}
-                  className={`rounded-[8px] border p-3 text-left transition-colors cursor-pointer ${
+                  className={`rounded-[16px] border-[1.5px] p-3.5 text-left transition-colors cursor-pointer ${
                     isSelected
-                      ? 'border-[var(--accent)] bg-[var(--accent-soft)]'
-                      : 'border-[var(--border)] bg-[var(--background)] hover:bg-[var(--muted)]'
+                      ? 'border-[var(--ink)] bg-[var(--accent-soft)] shadow-[2px_3px_0px_var(--ink-shadow)]'
+                      : 'border-[var(--divider)] bg-[var(--background)] hover:border-[var(--ink)]'
                   }`}
                 >
                   <div className="text-[13px] font-medium text-[var(--foreground)]">

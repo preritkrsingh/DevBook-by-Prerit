@@ -1,120 +1,126 @@
 import { ArrowRight } from 'lucide-react';
-import { Button } from './ui/button';
-import { Card } from './ui/card';
 import { SUBJECTS } from './SubjectSwitcher';
-import LearningLoopDiagram from './LearningLoopDiagram';
 
 export default function LandingPage({
+  allSections = [],
+  allGuides = [],
   allGuidesCount,
   totalQuizCount,
   completedCount,
   onOpenWorkspace,
+  onOpenFinder,
   onSelectSubject,
 }) {
+  const trackCards = SUBJECTS.map((sub) => {
+    const secs = allSections.filter((s) => sub.sectionIds.includes(s.id));
+    const secSet = new Set(sub.sectionIds);
+    const guides = allGuides.filter((g) => secSet.has(g.sectionId));
+    const quizTotal = guides.reduce((sum, g) => sum + (g.quizItems?.length || 0), 0);
+    return {
+      id: sub.id,
+      title: sub.name,
+      description: sub.subtitle,
+      meta: `${secs.length} sections · ${guides.length} topics · ${quizTotal} questions`,
+      route: `/${sub.id}`,
+      cta: 'Open Track',
+      onClick: () => onSelectSubject(sub.id),
+    };
+  });
+
+  const cards = [
+    ...trackCards,
+    {
+      id: 'approach-finder',
+      title: 'Data Structure & Approach Finder',
+      description: 'Pick problem input & goal to get the exact approach, complexity, and template.',
+      meta: 'interactive tool · 22 patterns',
+      route: '/approach-finder',
+      cta: 'Open Tool',
+      onClick: onOpenFinder,
+    },
+  ];
+
   return (
-    <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:py-16">
-      {/* Asymmetric Split Hero */}
-      <section className="grid items-center gap-10 lg:grid-cols-12">
-        <div className="lg:col-span-5">
-          <div className="mb-4 inline-flex items-center gap-2 font-mono text-[12px] text-[var(--subtle-foreground)]">
-            <span>DevBook by Prerit</span>
-            <span>/</span>
-            <span className="text-[var(--accent)]">Java 27 · Spring Boot · C · DSA</span>
-          </div>
+    <div className="mx-auto max-w-[1120px] px-4 py-12 sm:px-6 sm:py-16">
+      {/* Page / Section Header */}
+      <header className="max-w-2xl">
+        <div className="font-mono text-[12px] font-medium text-[var(--subtle-foreground)]">
+          devbook by prerit · {allGuidesCount} topics · {totalQuizCount} questions · {completedCount} completed
+        </div>
 
-          <h1 className="text-[36px] font-medium leading-[1.08] tracking-[-0.025em] text-[var(--foreground)] sm:text-[48px]">
-            Engineering notes built for recall, not skimming
-          </h1>
+        <h1 className="font-display mt-3 text-[32px] font-bold leading-[1.12] tracking-[-0.02em] text-[var(--foreground)] sm:text-[36px]">
+          Engineering notes built for recall, not skimming
+        </h1>
 
-          <p className="mt-5 max-w-xl text-[15px] leading-[1.65] text-[var(--muted-foreground)]">
-            A calm study workspace for software engineering, C programming, and data structures. Read clear explanations, inspect diagrams, and test yourself with active-recall questions.
-          </p>
+        <p className="mt-3 text-[15px] leading-[1.6] text-[var(--muted-foreground)]">
+          A tactile study notebook for Java 27, C, Spring Boot, and Data Structures &amp; Algorithms with inline diagrams and active-recall practice tests.
+        </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Button onClick={onOpenWorkspace} className="h-11 px-5 text-[14px]">
-              Open workspace
-              <ArrowRight size={16} strokeWidth={1.5} />
-            </Button>
-            <Button
-              variant="secondary"
-              onClick={() => onSelectSubject('data-structures')}
-              className="h-11 px-5 text-[14px]"
-            >
-              Explore Data Structures
-            </Button>
-          </div>
+        <div className="mt-6 flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onClick={onOpenWorkspace}
+            className="inline-flex h-10 items-center gap-2 tactile-pill bg-[#F26B27] px-5 text-[13.5px] font-semibold text-[#111111] cursor-pointer"
+          >
+            Start Learning
+            <ArrowRight size={15} strokeWidth={2} />
+          </button>
 
-          {/* Quiet Tabular Metrics */}
-          <div className="mt-10 flex flex-wrap items-center gap-8 border-t border-[var(--border)] pt-6">
+          <button
+            type="button"
+            onClick={onOpenFinder}
+            className="inline-flex h-10 items-center gap-2 tactile-pill bg-[var(--card)] px-5 text-[13.5px] font-medium text-[var(--foreground)] cursor-pointer"
+          >
+            Approach Finder
+          </button>
+        </div>
+      </header>
+
+      {/* 2-Column Responsive Card Grid */}
+      <section className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
+        {cards.map((card, idx) => (
+          <article
+            key={card.id}
+            onClick={card.onClick}
+            className="tactile-card tactile-card-interactive flex flex-col justify-between p-6 sm:p-7 cursor-pointer"
+          >
             <div>
-              <div className="font-mono text-[22px] font-medium tabular-nums text-[var(--foreground)]">
-                {allGuidesCount}
+              {/* 1. Top Row */}
+              <div className="flex items-center justify-between gap-3 font-mono text-[12px]">
+                <span className="font-semibold text-[#F26B27] tabular-nums">
+                  {String(idx + 1).padStart(2, '0')}.
+                </span>
+                <span className="truncate text-[var(--subtle-foreground)]">
+                  {card.meta}
+                </span>
               </div>
-              <div className="text-[12px] text-[var(--subtle-foreground)]">
-                Topics
+
+              {/* 2. Middle */}
+              <h2 className="font-display mt-3 text-[20px] font-bold leading-snug tracking-[-0.02em] text-[var(--foreground)] sm:text-[22px]">
+                {card.title}
+              </h2>
+              <p className="mt-1.5 truncate text-[14px] text-[var(--muted-foreground)]">
+                {card.description}
+              </p>
+            </div>
+
+            <div>
+              {/* 3. Divider */}
+              <hr className="my-5 border-0 border-t border-[var(--divider)]" />
+
+              {/* 4. Bottom Row */}
+              <div className="flex items-center justify-between gap-3">
+                <span className="font-mono text-[12px] text-[var(--subtle-foreground)]">
+                  {card.route}
+                </span>
+                <span className="inline-flex h-8 items-center gap-1.5 tactile-pill bg-[var(--card)] px-3.5 text-[12.5px] font-medium text-[var(--foreground)]">
+                  {card.cta}
+                  <ArrowRight size={13} strokeWidth={1.75} />
+                </span>
               </div>
             </div>
-            <div>
-              <div className="font-mono text-[22px] font-medium tabular-nums text-[var(--foreground)]">
-                {totalQuizCount}
-              </div>
-              <div className="text-[12px] text-[var(--subtle-foreground)]">
-                Practice questions
-              </div>
-            </div>
-            <div>
-              <div className="font-mono text-[22px] font-medium tabular-nums text-[var(--foreground)]">
-                {completedCount}
-              </div>
-              <div className="text-[12px] text-[var(--subtle-foreground)]">
-                Completed by you
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Right: Learning Loop Diagram */}
-        <div className="lg:col-span-7">
-          <LearningLoopDiagram />
-        </div>
-      </section>
-
-      {/* Tracks / Subjects Section */}
-      <section className="mt-20 border-t border-[var(--border)] pt-12">
-        <div className="mb-6">
-          <h2 className="text-[20px] font-medium text-[var(--foreground)]">
-            Subjects inside DevBook
-          </h2>
-          <p className="mt-1 text-[14px] text-[var(--muted-foreground)]">
-            Switch between focused engineering tracks anytime.
-          </p>
-        </div>
-
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {SUBJECTS.map((sub, idx) => (
-            <Card
-              key={sub.id}
-              onClick={() => onSelectSubject(sub.id)}
-              className="flex flex-col justify-between p-5 transition-colors duration-150 hover:bg-[var(--muted)] cursor-pointer"
-            >
-              <div>
-                <div className="font-mono text-[12px] tabular-nums text-[var(--subtle-foreground)]">
-                  {String(idx + 1).padStart(2, '0')}
-                </div>
-                <h3 className="mt-2 text-[15px] font-medium text-[var(--foreground)]">
-                  {sub.name}
-                </h3>
-                <p className="mt-1 text-[13px] text-[var(--muted-foreground)]">
-                  {sub.subtitle}
-                </p>
-              </div>
-              <div className="mt-5 inline-flex items-center gap-1.5 text-[12px] font-medium text-[var(--accent)]">
-                <span>Open subject</span>
-                <ArrowRight size={14} strokeWidth={1.5} />
-              </div>
-            </Card>
-          ))}
-        </div>
+          </article>
+        ))}
       </section>
     </div>
   );

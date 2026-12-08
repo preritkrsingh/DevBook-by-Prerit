@@ -32,10 +32,10 @@ export default function TocFloatingButton({ headings }) {
   return (
     <div ref={ref} className="fixed right-5 bottom-5 z-40">
       {open && (
-        <div className="mb-2.5 w-72 max-w-[calc(100vw-2.5rem)] overflow-hidden rounded-[12px] border border-[var(--border)] bg-[var(--card)] shadow-2xl">
-          <div className="flex h-10 items-center justify-between border-b border-[var(--border)] px-3.5">
-            <span className="text-[12px] font-medium text-[var(--foreground)]">
-              Table of contents
+        <div className="mb-2.5 w-72 max-w-[calc(100vw-2.5rem)] overflow-hidden rounded-[20px] border-[1.5px] border-[var(--ink)] bg-[var(--card)] shadow-[3px_4px_0px_var(--ink-shadow)]">
+          <div className="flex h-10 items-center justify-between border-b border-[var(--divider)] px-4">
+            <span className="font-display text-[13px] font-bold text-[var(--foreground)]">
+              Contents
             </span>
             <button
               type="button"
@@ -66,7 +66,7 @@ export default function TocFloatingButton({ headings }) {
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-label="Table of contents"
-        className="inline-flex h-10 items-center gap-2 rounded-[10px] border border-[var(--border)] bg-[var(--card)] px-3.5 text-[13px] font-medium text-[var(--foreground)] shadow-lg transition-colors duration-150 hover:bg-[var(--muted)] cursor-pointer"
+        className="inline-flex h-10 items-center gap-2 tactile-pill bg-[var(--card)] px-4 text-[13px] font-medium text-[var(--foreground)] cursor-pointer"
       >
         <List size={16} strokeWidth={1.5} className="text-[var(--accent)]" />
         <span>Contents</span>

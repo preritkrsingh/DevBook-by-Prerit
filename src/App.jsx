@@ -32,7 +32,7 @@ import {
 export default function App() {
   const { sections: allSections, guides: allGuides } = guidesData;
 
-  const [theme, setTheme] = useLocalStorage('devbook_theme', 'dark');
+  const [theme, setTheme] = useLocalStorage('devbook_theme', 'light');
   const [view, setView] = useLocalStorage('devbook_view', 'landing');
   const [sidebarOpen, setSidebarOpen] = useLocalStorage('devbook_sidebar_open', true);
   const [activeSubjectId, setActiveSubjectId] = useLocalStorage('devbook_subject', 'java-all');
@@ -184,36 +184,36 @@ export default function App() {
         </div>
       )}
 
-      {/* Unslopped Top Navbar (56px, flat typography + quiet controls) */}
-      <header className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--background)]/95 backdrop-blur-sm">
-        <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-6">
-          {/* Left: Sidebar Toggle + Flat Wordmark + Quiet Subject Switcher */}
-          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+      {/* Full-Width Neo-Brutalist Top Navbar */}
+      <header className="sticky top-0 z-40 border-b-[1.5px] border-[var(--ink)] bg-[var(--card)]">
+        <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6">
+          {/* Left: Sidebar Toggle + Bold Brand Wordmark + Subject Switcher */}
+          <div className="flex shrink-0 items-center gap-2.5 sm:gap-3">
             {view === 'workspace' && (
               <>
                 <button
                   type="button"
                   onClick={() => setMobileMenuOpen((v) => !v)}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-[8px] text-[var(--muted-foreground)] transition-colors duration-150 hover:bg-[var(--muted)] hover:text-[var(--foreground)] lg:hidden cursor-pointer"
+                  className="inline-flex h-9 w-9 items-center justify-center tactile-pill bg-[var(--card)] text-[var(--foreground)] lg:hidden cursor-pointer"
                   aria-label="Toggle navigation"
                 >
                   {mobileMenuOpen ? (
-                    <X size={16} strokeWidth={1.5} />
+                    <X size={16} strokeWidth={1.75} />
                   ) : (
-                    <Menu size={16} strokeWidth={1.5} />
+                    <Menu size={16} strokeWidth={1.75} />
                   )}
                 </button>
                 <button
                   type="button"
                   onClick={() => setSidebarOpen((v) => !v)}
-                  className="hidden h-8 w-8 items-center justify-center rounded-[8px] text-[var(--muted-foreground)] transition-colors duration-150 hover:bg-[var(--muted)] hover:text-[var(--foreground)] lg:inline-flex cursor-pointer"
+                  className="hidden h-9 w-9 items-center justify-center tactile-pill bg-[var(--card)] text-[var(--foreground)] lg:inline-flex cursor-pointer"
                   aria-label={sidebarOpen ? 'Hide sidebar' : 'Show sidebar'}
                   title={sidebarOpen ? 'Hide sidebar' : 'Show sidebar'}
                 >
                   {sidebarOpen ? (
-                    <PanelLeftClose size={16} strokeWidth={1.5} />
+                    <PanelLeftClose size={16} strokeWidth={1.75} />
                   ) : (
-                    <PanelLeftOpen size={16} strokeWidth={1.5} />
+                    <PanelLeftOpen size={16} strokeWidth={1.75} />
                   )}
                 </button>
               </>
@@ -224,15 +224,15 @@ export default function App() {
               onClick={goToLanding}
               className="flex items-baseline gap-1.5 text-left cursor-pointer"
             >
-              <span className="text-[15px] font-medium tracking-[-0.01em] text-[var(--foreground)]">
+              <span className="font-display text-[19px] font-bold tracking-[-0.02em] text-[var(--foreground)]">
                 DevBook
               </span>
-              <span className="hidden text-[12px] text-[var(--subtle-foreground)] sm:inline">
+              <span className="hidden font-mono text-[12px] text-[var(--subtle-foreground)] sm:inline">
                 by Prerit
               </span>
             </button>
 
-            <span className="text-[var(--border)]">/</span>
+            <span className="text-[var(--divider)]">/</span>
 
             <SubjectSwitcher
               activeSubjectId={activeSubject.id}
@@ -240,47 +240,68 @@ export default function App() {
             />
           </div>
 
-          {/* Right: Inline Search + Overview + Theme Toggle */}
-          <div className="flex min-w-0 flex-1 items-center justify-end gap-2">
+          {/* Centre: Clean Spaced Navigation Links (Plain Text, No Background) */}
+          <nav className="hidden items-center gap-6 md:flex">
+            <button
+              type="button"
+              onClick={() => selectGuide(null)}
+              className={`text-[14px] transition-colors duration-150 cursor-pointer ${
+                view === 'workspace' && !currentGuide && selectedId !== '__approach_finder__'
+                  ? 'font-semibold text-[var(--foreground)] underline decoration-[#F26B27] decoration-2 underline-offset-4'
+                  : 'font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
+              }`}
+            >
+              Overview
+            </button>
+            <button
+              type="button"
+              onClick={() => selectGuide('__approach_finder__')}
+              className={`text-[14px] transition-colors duration-150 cursor-pointer ${
+                view === 'workspace' && selectedId === '__approach_finder__'
+                  ? 'font-semibold text-[var(--foreground)] underline decoration-[#F26B27] decoration-2 underline-offset-4'
+                  : 'font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
+              }`}
+            >
+              Approach Finder
+            </button>
+            <button
+              type="button"
+              onClick={() => handleSubjectChange('java-new')}
+              className={`text-[14px] transition-colors duration-150 cursor-pointer ${
+                view === 'workspace' && activeSubject.id === 'java-new'
+                  ? 'font-semibold text-[var(--foreground)] underline decoration-[#F26B27] decoration-2 underline-offset-4'
+                  : 'font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
+              }`}
+            >
+              Java New
+            </button>
+          </nav>
+
+          {/* Right: Inline Search + Circular Theme Toggle + Solid Orange Pill CTA */}
+          <div className="flex min-w-0 items-center justify-end gap-2.5">
             <InlineSearch guides={guides} onSelectGuide={selectGuide} />
 
             <button
               type="button"
-              onClick={() => selectGuide('__approach_finder__')}
-              className={`hidden h-8 items-center gap-1.5 rounded-[8px] px-2.5 text-[13px] transition-colors duration-150 sm:inline-flex cursor-pointer ${
-                view === 'workspace' && selectedId === '__approach_finder__'
-                  ? 'bg-[var(--muted)] font-medium text-[var(--foreground)]'
-                  : 'text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)]'
-              }`}
+              onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center tactile-pill bg-[var(--card)] text-[var(--foreground)] cursor-pointer"
+              aria-label="Toggle theme"
+              title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
             >
-              <Compass size={14} strokeWidth={1.5} className="text-[var(--accent)]" />
-              Approach Finder
+              {theme === 'dark' ? (
+                <Sun size={16} strokeWidth={1.75} />
+              ) : (
+                <Moon size={16} strokeWidth={1.75} />
+              )}
             </button>
 
             <button
               type="button"
               onClick={() => selectGuide(null)}
-              className={`hidden h-8 items-center gap-1.5 rounded-[8px] px-2.5 text-[13px] transition-colors duration-150 sm:inline-flex cursor-pointer ${
-                view === 'workspace' && !currentGuide && selectedId !== '__approach_finder__'
-                  ? 'bg-[var(--muted)] font-medium text-[var(--foreground)]'
-                  : 'text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)]'
-              }`}
+              className="hidden h-9 shrink-0 items-center gap-1.5 tactile-pill bg-[#F26B27] px-4 text-[13px] font-semibold text-[#111111] sm:inline-flex cursor-pointer"
             >
-              Overview
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
-              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] text-[var(--muted-foreground)] transition-colors duration-150 hover:bg-[var(--muted)] hover:text-[var(--foreground)] cursor-pointer"
-              aria-label="Toggle theme"
-              title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-            >
-              {theme === 'dark' ? (
-                <Sun size={16} strokeWidth={1.5} />
-              ) : (
-                <Moon size={16} strokeWidth={1.5} />
-              )}
+              Start Learning
+              <ArrowRight size={14} strokeWidth={2} />
             </button>
           </div>
         </div>
@@ -290,10 +311,13 @@ export default function App() {
       <div className="flex-1">
         {view === 'landing' ? (
           <LandingPage
+            allSections={allSections}
+            allGuides={allGuides}
             allGuidesCount={allGuides.length}
             totalQuizCount={totalQuizCount}
             completedCount={totalCompletedAll}
             onOpenWorkspace={() => selectGuide(null)}
+            onOpenFinder={() => selectGuide('__approach_finder__')}
             onSelectSubject={handleSubjectChange}
           />
         ) : (
@@ -310,13 +334,13 @@ export default function App() {
             <aside
               className={`${
                 mobileMenuOpen
-                  ? 'fixed top-14 bottom-0 left-0 z-40 block w-[272px] shadow-2xl'
+                  ? 'fixed top-16 bottom-0 left-0 z-40 block w-[272px] shadow-2xl'
                   : 'hidden'
               } ${
                 sidebarOpen
-                  ? 'lg:sticky lg:top-14 lg:block lg:h-[calc(100vh-3.5rem)] lg:w-[260px]'
+                  ? 'lg:sticky lg:top-16 lg:block lg:h-[calc(100vh-4rem)] lg:w-[264px]'
                   : 'lg:hidden'
-              } shrink-0 border-r border-[var(--border)] bg-[var(--background)] px-3 py-4 overflow-y-auto`}
+              } shrink-0 border-r-[1.5px] border-[var(--ink)] bg-[var(--card)] px-3.5 py-4 overflow-y-auto`}
             >
               {/* Mobile Overview & Approach Finder Links */}
               <div className="mb-3 space-y-1 sm:hidden">
@@ -536,19 +560,19 @@ export default function App() {
                     )}
 
                     {/* Prev / Next Footer */}
-                    <div className="mt-12 grid gap-4 border-t border-[var(--border)] pt-6 sm:grid-cols-2">
+                    <div className="mt-12 grid gap-4 border-t border-[var(--divider)] pt-6 sm:grid-cols-2">
                       {prevGuide ? (
                         <button
                           type="button"
                           onClick={() => selectGuide(prevGuide.id)}
-                          className="flex items-center gap-3 rounded-[12px] border border-[var(--border)] bg-[var(--card)] p-4 text-left transition-colors duration-150 hover:bg-[var(--muted)] cursor-pointer"
+                          className="tactile-card tactile-card-interactive flex items-center gap-3 p-4 text-left cursor-pointer"
                         >
-                          <ArrowLeft size={16} strokeWidth={1.5} className="shrink-0 text-[var(--subtle-foreground)]" />
+                          <ArrowLeft size={16} strokeWidth={1.75} className="shrink-0 text-[var(--foreground)]" />
                           <div className="min-w-0">
-                            <div className="text-[12px] text-[var(--subtle-foreground)]">
+                            <div className="font-mono text-[12px] text-[var(--subtle-foreground)]">
                               Previous
                             </div>
-                            <div className="truncate text-[14px] font-medium text-[var(--foreground)]">
+                            <div className="font-display truncate text-[15px] font-semibold text-[var(--foreground)]">
                               {prevGuide.title}
                             </div>
                           </div>
@@ -561,17 +585,17 @@ export default function App() {
                         <button
                           type="button"
                           onClick={() => selectGuide(nextGuide.id)}
-                          className="flex items-center justify-end gap-3 rounded-[12px] border border-[var(--border)] bg-[var(--card)] p-4 text-right transition-colors duration-150 hover:bg-[var(--muted)] cursor-pointer"
+                          className="tactile-card tactile-card-interactive flex items-center justify-end gap-3 p-4 text-right cursor-pointer"
                         >
                           <div className="min-w-0">
-                            <div className="text-[12px] text-[var(--subtle-foreground)]">
+                            <div className="font-mono text-[12px] text-[var(--subtle-foreground)]">
                               Next
                             </div>
-                            <div className="truncate text-[14px] font-medium text-[var(--foreground)]">
+                            <div className="font-display truncate text-[15px] font-semibold text-[var(--foreground)]">
                               {nextGuide.title}
                             </div>
                           </div>
-                          <ArrowRight size={16} strokeWidth={1.5} className="shrink-0 text-[var(--subtle-foreground)]" />
+                          <ArrowRight size={16} strokeWidth={1.75} className="shrink-0 text-[var(--foreground)]" />
                         </button>
                       )}
                     </div>
@@ -584,7 +608,7 @@ export default function App() {
       </div>
 
       {/* Small Minimal Footer */}
-      <footer className="border-t border-[var(--border)] bg-[var(--background)]">
+      <footer className="border-t-[1.5px] border-[var(--ink)] bg-[var(--card)]">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-4 text-[12px] text-[var(--subtle-foreground)] sm:px-6">
           <div className="flex items-center gap-2">
             <span className="font-medium text-[var(--foreground)]">DevBook by Prerit</span>

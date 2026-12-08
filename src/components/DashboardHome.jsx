@@ -1,6 +1,5 @@
-import { ArrowRight, Compass } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { Card } from './ui/card';
-import { Badge } from './ui/badge';
 import { Progress } from './ui/progress';
 
 export default function DashboardHome({
@@ -26,156 +25,138 @@ export default function DashboardHome({
         )
       : null;
 
-  const curriculumSections = sections.filter((s) => s.id !== '00_Master_Guides');
-  const coreRefs = sections.find((s) => s.id === '00_Master_Guides')?.guides || [];
-
   return (
-    <div className="space-y-8">
-      {/* Calm Editorial Page Header */}
-      <div className="border-b border-[var(--border)] pb-6">
-        <div className="flex flex-wrap items-center gap-2 text-[12px] text-[var(--subtle-foreground)]">
-          <span className="font-mono">Active track</span>
-          <span>/</span>
-          <span className="text-[var(--foreground)]">
-            {subject.name} — {subject.subtitle}
-          </span>
+    <div className="mx-auto max-w-[1120px] space-y-10 py-2">
+      {/* Page / Section Header */}
+      <header className="max-w-2xl">
+        <div className="font-mono text-[12px] font-medium text-[var(--subtle-foreground)]">
+          /{subject.id} · {sections.length} sections · {totalTopics} topics
         </div>
-        <h1 className="mt-2 text-[28px] font-medium tracking-[-0.02em] text-[var(--foreground)] sm:text-[32px]">
-          {subject.name} workspace
+        <h1 className="font-display mt-2.5 text-[32px] font-bold leading-[1.12] tracking-[-0.02em] text-[var(--foreground)] sm:text-[36px]">
+          {subject.name}
         </h1>
-        <p className="mt-1.5 max-w-2xl text-[14px] text-[var(--muted-foreground)]">
-          {totalTopics} structured topics with diagrams, examples, and active-recall practice tests.
+        <p className="mt-2 text-[15px] text-[var(--muted-foreground)]">
+          {subject.subtitle}
         </p>
-      </div>
+      </header>
 
-      {/* 2 Compact Stat Cards (Numbers Only, Tabular Figures) */}
-      <div className="grid gap-4 sm:grid-cols-2">
-        <Card className="p-5">
-          <div className="text-[13px] text-[var(--subtle-foreground)]">
-            Topics completed
+      {/* 2 Compact Tactile Stat Cards */}
+      <div className="grid gap-6 sm:grid-cols-2">
+        <Card className="p-6">
+          <div className="font-mono text-[12px] text-[var(--subtle-foreground)]">
+            topics completed
           </div>
-          <div className="mt-2 flex items-baseline gap-2 font-mono text-[28px] font-medium leading-none tabular-nums text-[var(--foreground)]">
+          <div className="font-display mt-2 flex items-baseline gap-2.5 text-[30px] font-bold leading-none tabular-nums text-[var(--foreground)]">
             <span>{completedCount}</span>
-            <span className="text-[14px] font-normal text-[var(--subtle-foreground)]">
+            <span className="font-mono text-[13px] font-normal text-[var(--subtle-foreground)]">
               / {totalTopics} ({pct}%)
             </span>
           </div>
+          <Progress value={pct} className="mt-4" />
         </Card>
 
-        <Card className="p-5">
-          <div className="text-[13px] text-[var(--subtle-foreground)]">
-            Average test score
+        <Card className="p-6">
+          <div className="font-mono text-[12px] text-[var(--subtle-foreground)]">
+            average test score
           </div>
-          <div className="mt-2 flex items-baseline gap-2 font-mono text-[28px] font-medium leading-none tabular-nums text-[var(--foreground)]">
+          <div className="font-display mt-2 flex items-baseline gap-2.5 text-[30px] font-bold leading-none tabular-nums text-[var(--foreground)]">
             <span>{avgQuiz !== null ? `${avgQuiz}%` : '—'}</span>
-            <span className="text-[14px] font-normal text-[var(--subtle-foreground)]">
+            <span className="font-mono text-[13px] font-normal text-[var(--subtle-foreground)]">
               {quizzesTaken} taken
             </span>
           </div>
         </Card>
       </div>
 
-      {/* Asymmetric Main Workbench */}
-      <div className="grid gap-6 lg:grid-cols-12">
-        {/* Curriculum Ledger */}
-        <Card className="lg:col-span-8 overflow-hidden">
-          <div className="flex items-center justify-between border-b border-[var(--border)] px-5 py-3.5">
-            <h2 className="text-[14px] font-medium text-[var(--foreground)]">
-              Curriculum ledger
-            </h2>
-            <span className="font-mono text-[12px] tabular-nums text-[var(--subtle-foreground)]">
-              {curriculumSections.length} {curriculumSections.length === 1 ? 'section' : 'sections'}
-            </span>
-          </div>
-          <div className="divide-y divide-[var(--border)]">
-            {curriculumSections.map((sec, idx) => {
-              const secDone = sec.guides.filter((g) => completedGuides[g.id]).length;
-              const secPct = sec.guides.length
-                ? Math.round((secDone / sec.guides.length) * 100)
-                : 0;
-              return (
-                <button
-                  key={sec.id}
-                  type="button"
-                  onClick={() => sec.guides[0] && onSelectGuide(sec.guides[0].id)}
-                  className="flex w-full items-center gap-4 px-5 py-3.5 text-left transition-colors duration-150 hover:bg-[var(--muted)] cursor-pointer"
-                >
-                  <span className="w-6 shrink-0 font-mono text-[12px] tabular-nums text-[var(--subtle-foreground)]">
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="truncate text-[14px] font-medium text-[var(--foreground)]">
-                        {sec.title}
-                      </span>
-                      <span className="shrink-0 font-mono text-[12px] tabular-nums text-[var(--subtle-foreground)]">
-                        {secDone}/{sec.guides.length}
-                      </span>
-                    </div>
-                    <Progress value={secPct} className="mt-2" />
-                  </div>
-                  <ArrowRight size={16} strokeWidth={1.5} className="shrink-0 text-[var(--subtle-foreground)]" />
-                </button>
-              );
-            })}
-          </div>
-        </Card>
+      {/* 2-Column Responsive Section Card Grid */}
+      <section className="grid grid-cols-1 gap-6 md:grid-cols-2">
+        {sections.map((sec, idx) => {
+          const secDone = sec.guides.filter((g) => completedGuides[g.id]).length;
+          const secQuiz = sec.guides.reduce((sum, g) => sum + (g.quizCount || 0), 0);
+          const slug = '/' + sec.id.replace(/^\d+_/, '').toLowerCase().replace(/_/g, '-');
+          const firstTitle = sec.guides[0]?.title || 'Explore topics in this section';
 
-        {/* Core References & Tools Column */}
-        <div className="space-y-4 lg:col-span-4">
-          <Card className="overflow-hidden border-[var(--accent)]/40">
-            <button
-              type="button"
-              onClick={() => onSelectGuide('__approach_finder__')}
-              className="flex w-full items-center justify-between gap-3 px-5 py-4 text-left transition-colors duration-150 hover:bg-[var(--muted)] cursor-pointer"
+          return (
+            <article
+              key={sec.id}
+              onClick={() => sec.guides[0] && onSelectGuide(sec.guides[0].id)}
+              className="tactile-card tactile-card-interactive flex flex-col justify-between p-6 sm:p-7 cursor-pointer"
             >
-              <div className="min-w-0">
-                <div className="flex items-center gap-2">
-                  <Compass size={15} strokeWidth={1.75} className="shrink-0 text-[var(--accent)]" />
-                  <span className="text-[14px] font-medium text-[var(--foreground)]">
-                    Approach Finder
+              <div>
+                {/* 1. Top Row */}
+                <div className="flex items-center justify-between gap-3 font-mono text-[12px]">
+                  <span className="font-semibold text-[#F26B27] tabular-nums">
+                    {String(idx + 1).padStart(2, '0')}.
                   </span>
-                  <Badge variant="accent">Tool</Badge>
+                  <span className="truncate text-[var(--subtle-foreground)]">
+                    {sec.guides.length} topics · {secDone}/{sec.guides.length} done · {secQuiz} q
+                  </span>
                 </div>
-                <p className="mt-1 text-[12px] text-[var(--muted-foreground)]">
-                  Pick problem DS &amp; goal to get the exact approach, complexity &amp; Java template.
+
+                {/* 2. Middle */}
+                <h2 className="font-display mt-3 text-[20px] font-bold leading-snug tracking-[-0.02em] text-[var(--foreground)] sm:text-[22px]">
+                  {sec.title}
+                </h2>
+                <p className="mt-1.5 truncate text-[14px] text-[var(--muted-foreground)]">
+                  Starts with: {firstTitle}
                 </p>
               </div>
-              <ArrowRight size={16} strokeWidth={1.5} className="shrink-0 text-[var(--accent)]" />
-            </button>
-          </Card>
 
-          {coreRefs.length > 0 && (
-            <Card className="overflow-hidden">
-              <div className="border-b border-[var(--border)] px-5 py-3.5">
-                <h2 className="text-[14px] font-medium text-[var(--foreground)]">
-                  Core references
-                </h2>
+              <div>
+                {/* 3. Divider */}
+                <hr className="my-5 border-0 border-t border-[var(--divider)]" />
+
+                {/* 4. Bottom Row */}
+                <div className="flex items-center justify-between gap-3">
+                  <span className="truncate font-mono text-[12px] text-[var(--subtle-foreground)]">
+                    {slug}
+                  </span>
+                  <span className="inline-flex h-8 shrink-0 items-center gap-1.5 tactile-pill bg-[var(--card)] px-3.5 text-[12.5px] font-medium text-[var(--foreground)]">
+                    Open Section
+                    <ArrowRight size={13} strokeWidth={1.75} />
+                  </span>
+                </div>
               </div>
-              <div className="divide-y divide-[var(--border)]">
-                {coreRefs.slice(0, 4).map((ref) => (
-                  <button
-                    key={ref.id}
-                    type="button"
-                    onClick={() => onSelectGuide(ref.id)}
-                    className="flex w-full items-center justify-between gap-3 px-5 py-3.5 text-left transition-colors duration-150 hover:bg-[var(--muted)] cursor-pointer"
-                  >
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-2">
-                        <span className="truncate text-[13px] font-medium text-[var(--foreground)]">
-                          {ref.title}
-                        </span>
-                        <Badge variant="accent">Ref</Badge>
-                      </div>
-                    </div>
-                    <ArrowRight size={15} strokeWidth={1.5} className="shrink-0 text-[var(--subtle-foreground)]" />
-                  </button>
-                ))}
-              </div>
-            </Card>
-          )}
-        </div>
-      </div>
+            </article>
+          );
+        })}
+
+        {/* Approach Finder Tool Card */}
+        <article
+          onClick={() => onSelectGuide('__approach_finder__')}
+          className="tactile-card tactile-card-interactive flex flex-col justify-between p-6 sm:p-7 cursor-pointer"
+        >
+          <div>
+            <div className="flex items-center justify-between gap-3 font-mono text-[12px]">
+              <span className="font-semibold text-[#F26B27] tabular-nums">
+                {String(sections.length + 1).padStart(2, '0')}.
+              </span>
+              <span className="text-[var(--subtle-foreground)]">
+                interactive tool · 22 patterns
+              </span>
+            </div>
+            <h2 className="font-display mt-3 text-[20px] font-bold leading-snug tracking-[-0.02em] text-[var(--foreground)] sm:text-[22px]">
+              Data Structure &amp; Approach Finder
+            </h2>
+            <p className="mt-1.5 truncate text-[14px] text-[var(--muted-foreground)]">
+              Pick problem input &amp; goal to get the exact approach, complexity &amp; Java template.
+            </p>
+          </div>
+
+          <div>
+            <hr className="my-5 border-0 border-t border-[var(--divider)]" />
+            <div className="flex items-center justify-between gap-3">
+              <span className="font-mono text-[12px] text-[var(--subtle-foreground)]">
+                /approach-finder
+              </span>
+              <span className="inline-flex h-8 shrink-0 items-center gap-1.5 tactile-pill bg-[var(--card)] px-3.5 text-[12.5px] font-medium text-[var(--foreground)]">
+                Open Tool
+                <ArrowRight size={13} strokeWidth={1.75} />
+              </span>
+            </div>
+          </div>
+        </article>
+      </section>
     </div>
   );
 }
