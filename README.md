@@ -1,25 +1,26 @@
 # DevBook by Prerit
 
 > **Engineering notes built for recall, not skimming.**  
-> A focused React + Vite study workspace for Java, Spring Boot, C (GATE CSE), and Data Structures & Algorithms (GATE 2027), pairing structured technical notes with 1,720 interactive self-test questions, 234 inline SVG diagrams, and a clean reading experience.
+> A focused React + Vite study workspace for Java, Spring Boot, C (GATE CSE), and Data Structures & Algorithms (GATE 2027), pairing structured technical notes with 1,702 interactive self-test questions, 234 inline SVG diagrams, and a clean reading experience.
 
 ![React](https://img.shields.io/badge/React-19-141415?style=flat-square&logo=react&logoColor=f59e0b)
 ![Vite](https://img.shields.io/badge/Vite-8-141415?style=flat-square&logo=vite&logoColor=f59e0b)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-141415?style=flat-square&logo=tailwindcss&logoColor=f59e0b)
 ![shadcn/ui](https://img.shields.io/badge/shadcn%2Fui-Graphite_Theme-141415?style=flat-square)
-![Topics](https://img.shields.io/badge/Topics-190-f59e0b?style=flat-square)
-![Questions](https://img.shields.io/badge/Active_Recall-1720_Questions-f59e0b?style=flat-square)
+![Topics](https://img.shields.io/badge/Topics-235-f59e0b?style=flat-square)
+![Questions](https://img.shields.io/badge/Active_Recall-1702_Questions-f59e0b?style=flat-square)
 
 ---
 
 ## Highlights
 
-- **190 Complete Topics** — 6 Core References, 57 Java 21/25+ topics, **63 Java New (Full Mastery Rebuild across 9 Modules + Ecosystem)**, **10 Programming in C (GATE CSE) topics**, **25 DSA (GATE 2027) topics**, and **29 Spring Boot topics** (plus interactive **Approach Finder**).
+- **235 Complete Topics** — 195 existing guides plus 40 concise, transcript-based CoderArmy SpringBoot lessons, each with a recall question.
 - **234 Inline SVG Diagrams** — Crisp, accessible, theme-adaptive architecture, memory, and algorithm diagrams embedded directly inside the notes.
-- **Interactive Self-Test & Flashcards** — 1,720 active-recall questions with reveal-and-grade workflows and saved scores.
+- **Interactive Self-Test & Flashcards** — 1,702 active-recall questions with reveal-and-grade workflows and saved scores.
 - **Floating Table of Contents** — Clean `Contents` floating button for quick section jumping while reading.
 - **30-Day Spaced Repetition Tracker** — Clickable `D0`, `D1`, `D3`, `D7`, `D15`, `D30` revision checkpoints and topic completion state persisted in `localStorage`.
 - **Subject / Skill Switcher** — Switch live between **Java 27** (full curriculum), **DSA in Java**, **Backend Engineering**, and **OOP & Design**.
+- **CoderArmy SpringBoot Track** — A separate 40-lesson path distilled from the provided transcripts, with recall questions and links to related in-depth notes.
 - **Inline Instant Search** — Anchored dropdown search across titles, sections, and guide text right inside the navbar.
 - **Two-Theme Graphite System** — Strict **Dark** and **Light** themes built on shadcn/ui CSS tokens, warm amber accents, pure `#000000` syntax-highlighted code blocks with one-click Copy, and a hideable desktop sidebar.
 
@@ -40,6 +41,7 @@
 | **Part 8: Functional Programming** | High-Order Functions, Functional Interfaces, Functional Composition, Stream API | 4 |
 | **Data Structures & Algorithms (5 Sections)** | Core DS & Hash Tables, Complexity/Search/Sorting, Advanced Trees/Indexing/Graphs, Problem Solving Patterns & DP, **Pattern Recognition (Mind Maps, DS Selector & Templates)** | 22 |
 | **Spring Boot (7 Sections)** | Spring Core/IoC/AOP, AutoConfiguration & Actuators, MVC/REST/Validation, Hibernate/JPA/Transactions, Security/JWT/OAuth2, Spring Cloud/Microservices, Testing & Production Blueprint | 29 |
+| **CoderArmy SpringBoot** | 40 transcript-based lessons from Spring foundations and REST through persistence, security, and testing | 40 |
 
 ---
 

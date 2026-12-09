@@ -1,5 +1,6 @@
 import { useState, useEffect, useMemo } from 'react';
 import guidesData from './data/guides.json';
+import coderArmySpringBootData from './data/coderArmySpringBoot';
 import { useLocalStorage } from './hooks/useLocalStorage';
 import MarkdownReader from './components/MarkdownReader';
 import InlineSearch from './components/InlineSearch';
@@ -30,9 +31,14 @@ import {
   Compass,
 } from 'lucide-react';
 
-export default function App() {
-  const { sections: allSections, guides: allGuides } = guidesData;
+const ALL_SECTIONS = [...guidesData.sections, ...coderArmySpringBootData.sections];
+const ALL_GUIDES = [...guidesData.guides, ...coderArmySpringBootData.guides];
+const TOTAL_QUIZ_COUNT = ALL_GUIDES.reduce(
+  (sum, guide) => sum + (guide.quizItems?.length || 0),
+  0
+);
 
+export default function App() {
   const [theme, setTheme] = useLocalStorage('devbook_theme', 'light');
   const [view, setView] = useLocalStorage('devbook_view', 'landing');
   const [sidebarOpen, setSidebarOpen] = useLocalStorage('devbook_sidebar_open', true);
@@ -48,23 +54,9 @@ export default function App() {
 
   const [openSections, setOpenSections] = useState(() => {
     const initial = {};
-    for (const s of allSections) initial[s.id] = true;
+    for (const s of ALL_SECTIONS) initial[s.id] = true;
     return initial;
   });
-
-  useEffect(() => {
-    setOpenSections((prev) => {
-      let changed = false;
-      const next = { ...prev };
-      for (const s of allSections) {
-        if (next[s.id] === undefined) {
-          next[s.id] = true;
-          changed = true;
-        }
-      }
-      return changed ? next : prev;
-    });
-  }, [allSections]);
 
   // Reading scroll progress indicator
   useEffect(() => {
@@ -97,15 +89,15 @@ export default function App() {
 
   const { sections, guides } = useMemo(() => {
     const allowedSecIds = activeSubject.sectionIds;
-    const filteredSections = allSections.filter(
+    const filteredSections = ALL_SECTIONS.filter(
       (sec) => !allowedSecIds || allowedSecIds.includes(sec.id)
     );
     const allowedGuideIds = new Set(
       filteredSections.flatMap((sec) => sec.guides.map((g) => g.id))
     );
-    const filteredGuides = allGuides.filter((g) => allowedGuideIds.has(g.id));
+    const filteredGuides = ALL_GUIDES.filter((g) => allowedGuideIds.has(g.id));
     return { sections: filteredSections, guides: filteredGuides };
-  }, [allSections, allGuides, activeSubject]);
+  }, [activeSubject]);
 
   const currentIndex = useMemo(
     () => guides.findIndex((g) => g.id === selectedId),
@@ -141,10 +133,16 @@ export default function App() {
 
   const handleNavigateLink = (href) => {
     const clean = href.replace(/^\.\//, '').replace(/\.md$/, '');
-    const match = allGuides.find(
+    const match = ALL_GUIDES.find(
       (g) => g.id === clean || g.id.endsWith('/' + clean) || g.fileName === href
     );
-    if (match) selectGuide(match.id);
+    if (match) {
+      const matchingSubject = SUBJECTS.find((subject) =>
+        subject.sectionIds.includes(match.sectionId)
+      );
+      if (matchingSubject) setActiveSubjectId(matchingSubject.id);
+      selectGuide(match.id);
+    }
   };
 
   const toggleSection = (secId) => {
@@ -168,10 +166,7 @@ export default function App() {
   const completedInTrack = guides.filter((g) => completedGuides[g.id]).length;
   const trackPct = guides.length ? Math.round((completedInTrack / guides.length) * 100) : 0;
   const totalCompletedAll = Object.values(completedGuides).filter(Boolean).length;
-  const totalQuizCount = useMemo(
-    () => allGuides.reduce((sum, g) => sum + (g.quizItems ? g.quizItems.length : 0), 0),
-    [allGuides]
-  );
+  const totalQuizCount = TOTAL_QUIZ_COUNT;
 
   return (
     <div className="flex min-h-screen flex-col bg-[var(--background)] text-[var(--foreground)]">
@@ -314,9 +309,9 @@ export default function App() {
       <div className="flex-1">
         {view === 'landing' ? (
           <LandingPage
-            allSections={allSections}
-            allGuides={allGuides}
-            allGuidesCount={allGuides.length}
+            allSections={ALL_SECTIONS}
+            allGuides={ALL_GUIDES}
+            allGuidesCount={ALL_GUIDES.length}
             totalQuizCount={totalQuizCount}
             completedCount={totalCompletedAll}
             completedGuides={completedGuides}
@@ -617,7 +612,7 @@ export default function App() {
 
       {/* Responsive Neo-Brutalist Footer */}
       <Footer
-        totalTopics={allGuides.length}
+        totalTopics={ALL_GUIDES.length}
         totalQuizCount={totalQuizCount}
         completedCount={totalCompletedAll}
         onSelectSubject={handleSubjectChange}

@@ -61,6 +61,12 @@ export const SUBJECTS = [
       '17_Spring_Testing_and_Production',
     ],
   },
+  {
+    id: 'coderarmy-springboot',
+    name: 'CoderArmy SpringBoot',
+    subtitle: '40 transcript-based lessons from foundations to testing',
+    sectionIds: ['18_CoderArmy_SpringBoot'],
+  },
 ];
 
 export default function SubjectSwitcher({ activeSubjectId, onSelectSubject }) {
